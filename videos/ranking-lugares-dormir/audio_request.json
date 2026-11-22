@@ -1,0 +1,44 @@
+{
+  "provider": "piper",
+  "voice": "es_AR-daniela-high",
+  "pitch": 1.14,
+  "speed": 1.12,
+  "lines": [
+    {
+      "id": "01",
+      "text": "¡Hola! Soy Kía, y hoy te presento mi ranking oficial de lugares para dormir."
+    },
+    {
+      "id": "02",
+      "text": "Soy experta: duermo como dieciocho horas por día. Lo demás es comer y ladrar."
+    },
+    {
+      "id": "03",
+      "text": "Puesto cinco: el almohadón. Clásico, cómodo… un poquito aburrido."
+    },
+    {
+      "id": "04",
+      "text": "Puesto cuatro: el rayito de sol. Me voy moviendo con él toda la tarde."
+    },
+    {
+      "id": "05",
+      "text": "Puesto tres: la ropa recién lavada. Calentita, perfumada… y llena de pelos míos."
+    },
+    {
+      "id": "06",
+      "text": "Puesto dos: la cama de los humanos. Ellos dicen que es de ellos. Yo no lo entiendo."
+    },
+    {
+      "id": "07",
+      "text": "Y el puesto número uno… ¡donde me agarre el sueño! Ahí nomás."
+    },
+    {
+      "id": "08",
+      "text": "Y vos, ¿dónde dormís? Contame en los comentarios."
+    },
+    {
+      "id": "09",
+      "text": "¡Suscribite, que yo me voy a dormir!"
+    }
+  ]
+}

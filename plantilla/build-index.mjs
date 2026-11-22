@@ -128,7 +128,7 @@ function kiaStateAt(init, tweens, t) {
 // ── Tipos de objetos del escenario ───────────────────────────────────────────────────────────────────────────────
 const PROP_DEF = {
   puerta: { size: 230, z: "atras" }, sombra: { size: 620, z: "atras" }, mesada: { size: 560, z: "atras" }, pantalla: { size: 340, z: "atras" },
-  almohadon: { size: 380, z: "atras" }, marco: { size: 300 }, suscribite: { size: 460 }, guau: { size: 300 }, olla: { size: 160, z: "atras" },
+  almohadon: { size: 380, z: "atras" }, sol: { size: 460, z: "atras" }, ropa: { size: 380, z: "atras" }, cama: { size: 700, z: "atras" }, marco: { size: 300 }, suscribite: { size: 460 }, guau: { size: 300 }, olla: { size: 160, z: "atras" },
   pelota: { size: 90 }, polvo: { size: 160 }, camara: { size: 150 }, joystick: { size: 180 }, nube: { size: 200 }, velocidad: { size: 160 },
 };
 

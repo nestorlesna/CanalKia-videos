@@ -1,0 +1,36 @@
+{
+  "provider": "piper",
+  "voice": "es_AR-daniela-high",
+  "pitch": 1.14,
+  "speed": 1.12,
+  "lines": [
+    {
+      "id": "01",
+      "text": "Cuando mamá cocina, yo hago guardia."
+    },
+    {
+      "id": "02",
+      "text": "Me siento abajo de la mesada y no me muevo ni un pelito. Ojos arriba, siempre."
+    },
+    {
+      "id": "03",
+      "text": "¡Zanahoria! Crocante, rica y sana. Diez puntos."
+    },
+    {
+      "id": "04",
+      "text": "¡Pollito! Hervido, sin hueso y sin condimentos. Mamá sabe."
+    },
+    {
+      "id": "05",
+      "text": "¿Una cuchara? Eso no se come. Cero puntos."
+    },
+    {
+      "id": "06",
+      "text": "Y si me duermo esperando… ¡paf! Manzana en la cabeza. Sin semillas, eso sí."
+    },
+    {
+      "id": "07",
+      "text": "Ojo: no todo lo de la cocina es sano para los perros. ¡Suscribite!"
+    }
+  ]
+}

@@ -1,0 +1,674 @@
+{
+  "slug": "ranking-lugares-dormir",
+  "titulo": "Mis 5 lugares favoritos para dormir",
+  "tipo": "animado",
+  "formatos": [
+    "16x9",
+    "9x16"
+  ],
+  "musica": "ukelele.wav",
+  "comida": false,
+  "revisado": false,
+  "notas": "Ranking del 5 al 1, cada puesto con una postura más ridícula: dormida sentada en el almohadón, sploot que se desliza con el sol, bollito en la ropa, panza arriba en la cama, plop en el medio del piso.",
+  "frames": [
+    {
+      "id": "01",
+      "kind": "hook",
+      "min": 3.4,
+      "short": true,
+      "titulo": {
+        "texto": "TOP 5",
+        "bajada": "Mis lugares para dormir",
+        "linea": "Ranking oficial de Kia"
+      },
+      "kia": {
+        "pose": "SENTADA",
+        "entra": "salto",
+        "moves": [
+          {
+            "to": "SALUDO",
+            "at": 1,
+            "dur": 0.3
+          },
+          {
+            "seq": [
+              [
+                "SALUDO_B",
+                0.28
+              ],
+              [
+                "SALUDO",
+                0.28
+              ]
+            ],
+            "at": 1.3,
+            "until": "end"
+          }
+        ],
+        "16x9": {
+          "x": -330,
+          "sc": 1.15
+        },
+        "9x16": {
+          "x": 0,
+          "sc": 1
+        }
+      },
+      "sfx": [
+        {
+          "id": "boing",
+          "at": 0.75
+        }
+      ],
+      "vo": "¡Hola! Soy Kia, y hoy te presento mi ranking oficial de lugares para dormir."
+    },
+    {
+      "id": "02",
+      "kind": "escena",
+      "short": false,
+      "cartel": {
+        "texto": "18 HORAS POR DÍA",
+        "icono": "zzz",
+        "at": 0.3
+      },
+      "kia": {
+        "pose": "CONTENTA",
+        "moves": [
+          {
+            "to": "DORMIDA_SENTADA",
+            "at": 2,
+            "dur": 0.6
+          },
+          {
+            "cut": "CONTENTA",
+            "at": 3.1,
+            "set": {
+              "el": -8,
+              "er": -8
+            }
+          }
+        ]
+      },
+      "efectos": [
+        {
+          "tipo": "exclamacion",
+          "at": 3.2,
+          "out": 3.9
+        }
+      ],
+      "sfx": [
+        {
+          "id": "bostezo",
+          "at": 1.9
+        },
+        {
+          "id": "pop",
+          "at": 3.15
+        }
+      ],
+      "vo": "Soy experta: duermo como dieciocho horas por día. Lo demás es comer y ladrar."
+    },
+    {
+      "id": "03",
+      "kind": "escena",
+      "short": true,
+      "cartel": {
+        "texto": "EL ALMOHADÓN",
+        "numero": 5,
+        "icono": "huella",
+        "at": 0.3
+      },
+      "kia": {
+        "pose": "DORMIDA_SENTADA",
+        "y": -110,
+        "sombra": false,
+        "9x16": {
+          "sc": 0.9,
+          "y": -100
+        }
+      },
+      "props": [
+        {
+          "tipo": "almohadon",
+          "pos": [
+            0,
+            0
+          ],
+          "size": 480,
+          "9x16": {
+            "size": 420
+          }
+        }
+      ],
+      "efectos": [
+        {
+          "tipo": "zzz",
+          "at": 0.5,
+          "16x9": {
+            "alto": 70,
+            "dy": 90,
+            "dx": 110
+          }
+        }
+      ],
+      "vo": "Puesto cinco: el almohadón. Clásico, cómodo… un poquito aburrido."
+    },
+    {
+      "id": "04",
+      "kind": "escena",
+      "short": true,
+      "cartel": {
+        "texto": "EL RAYITO DE SOL",
+        "numero": 4,
+        "icono": "estrella",
+        "at": 0.3
+      },
+      "kia": {
+        "pose": "DORMIDA_SPLOOT",
+        "x": -220,
+        "sombra": false,
+        "moves": [
+          {
+            "set": {
+              "x": 200
+            },
+            "at": 0.4,
+            "dur": 3.4,
+            "ease": "sine.inOut"
+          }
+        ],
+        "9x16": {
+          "x": -130,
+          "sc": 0.8,
+          "moves": [
+            {
+              "set": {
+                "x": 70
+              },
+              "at": 0.4,
+              "dur": 3.4,
+              "ease": "sine.inOut"
+            }
+          ]
+        }
+      },
+      "props": [
+        {
+          "tipo": "sol",
+          "pos": [
+            -200,
+            70
+          ],
+          "size": 520,
+          "mov": [
+            {
+              "at": 0.4,
+              "pos": [
+                220,
+                70
+              ],
+              "dur": 3.4,
+              "ease": "sine.inOut"
+            }
+          ],
+          "9x16": {
+            "pos": [
+              -120,
+              60
+            ],
+            "size": 400,
+            "mov": [
+              {
+                "at": 0.4,
+                "pos": [
+                  80,
+                  60
+                ],
+                "dur": 3.4,
+                "ease": "sine.inOut"
+              }
+            ]
+          }
+        }
+      ],
+      "efectos": [
+        {
+          "tipo": "zzz",
+          "at": 0.6
+        }
+      ],
+      "vo": "Puesto cuatro: el rayito de sol. Me voy moviendo con él toda la tarde."
+    },
+    {
+      "id": "05",
+      "kind": "escena",
+      "short": true,
+      "cartel": {
+        "texto": "LA ROPA RECIÉN LAVADA",
+        "numero": 3,
+        "icono": "corazon",
+        "at": 0.3
+      },
+      "kia": {
+        "pose": "DORMIDA",
+        "y": -120,
+        "sombra": false,
+        "9x16": {
+          "sc": 0.85,
+          "y": -100
+        }
+      },
+      "props": [
+        {
+          "tipo": "ropa",
+          "pos": [
+            10,
+            0
+          ],
+          "size": 460,
+          "9x16": {
+            "size": 380
+          }
+        }
+      ],
+      "efectos": [
+        {
+          "tipo": "zzz",
+          "at": 0.5,
+          "16x9": {
+            "alto": 110
+          }
+        },
+        {
+          "tipo": "corazones",
+          "cue": "perfumada",
+          "n": 2
+        }
+      ],
+      "vo": "Puesto tres: la ropa recién lavada. Calentita, perfumada… y llena de pelos míos."
+    },
+    {
+      "id": "06",
+      "kind": "escena",
+      "short": true,
+      "cartel": {
+        "texto": "LA CAMA DE LOS HUMANOS",
+        "numero": 2,
+        "icono": "huella",
+        "at": 0.3
+      },
+      "kia": {
+        "pose": "DORMIDA_PANZA_ARRIBA",
+        "x": 60,
+        "y": -190,
+        "sombra": false,
+        "set": {
+          "rot": 8
+        },
+        "9x16": {
+          "x": 20,
+          "y": -150,
+          "sc": 0.8
+        }
+      },
+      "props": [
+        {
+          "tipo": "cama",
+          "pos": [
+            0,
+            0
+          ],
+          "size": 760,
+          "9x16": {
+            "size": 600
+          }
+        }
+      ],
+      "efectos": [
+        {
+          "tipo": "zzz",
+          "at": 0.5,
+          "16x9": {
+            "alto": 90,
+            "dy": 40
+          }
+        },
+        {
+          "tipo": "pregunta",
+          "cue": "no lo entiendo",
+          "pos": [
+            -260,
+            -420
+          ],
+          "9x16": {
+            "pos": [
+              -200,
+              -420
+            ]
+          }
+        }
+      ],
+      "sfx": [
+        {
+          "id": "ronquido",
+          "at": 0.4
+        }
+      ],
+      "vo": "Puesto dos: la cama de los humanos. Ellos dicen que es de ellos. Yo no lo entiendo."
+    },
+    {
+      "id": "07",
+      "kind": "escena",
+      "short": true,
+      "min": 4.6,
+      "cartel": {
+        "texto": "DONDE ME AGARRE EL SUEÑO",
+        "numero": 1,
+        "icono": "estrella",
+        "cue": "donde"
+      },
+      "kia": {
+        "pose": "CAMINA_A",
+        "x": -420,
+        "moves": [
+          {
+            "loop": [
+              "CAMINA_B",
+              "CAMINA_A"
+            ],
+            "step": 0.26,
+            "at": 0,
+            "until": 1.6
+          },
+          {
+            "set": {
+              "x": 0
+            },
+            "at": 0,
+            "dur": 1.6,
+            "ease": "power1.out"
+          },
+          {
+            "to": "PARADA",
+            "at": 1.65,
+            "dur": 0.15
+          },
+          {
+            "cut": "DORMIDA_PLOP",
+            "at": 2
+          }
+        ],
+        "9x16": {
+          "x": -300,
+          "sc": 0.9,
+          "moves": [
+            {
+              "loop": [
+                "CAMINA_B",
+                "CAMINA_A"
+              ],
+              "step": 0.26,
+              "at": 0,
+              "until": 1.6
+            },
+            {
+              "set": {
+                "x": 0
+              },
+              "at": 0,
+              "dur": 1.6,
+              "ease": "power1.out"
+            },
+            {
+              "to": "PARADA",
+              "at": 1.65,
+              "dur": 0.15
+            },
+            {
+              "cut": "DORMIDA_PLOP",
+              "at": 2
+            }
+          ]
+        }
+      },
+      "efectos": [
+        {
+          "tipo": "zzz",
+          "at": 2.4
+        }
+      ],
+      "sfx": [
+        {
+          "id": "boing",
+          "at": 2.05
+        },
+        {
+          "id": "ronquido",
+          "at": 2.5
+        }
+      ],
+      "vo": "Y el puesto número uno… ¡donde me agarre el sueño! Ahí nomás."
+    },
+    {
+      "id": "08",
+      "kind": "ranking",
+      "short": true,
+      "min": 4.6,
+      "titulo": "MIS LUGARES PARA DORMIR",
+      "items": [
+        {
+          "text": "DONDE ME DUERMA",
+          "at": 0.5
+        },
+        {
+          "text": "LA CAMA HUMANA",
+          "at": 0.9
+        },
+        {
+          "text": "LA ROPA LAVADA",
+          "at": 1.3
+        },
+        {
+          "text": "EL RAYITO DE SOL",
+          "at": 1.7
+        },
+        {
+          "text": "EL ALMOHADÓN",
+          "at": 2.1
+        }
+      ],
+      "vacios": 0,
+      "kia": {
+        "pose": "CONTENTA",
+        "16x9": {
+          "x": 580,
+          "sc": 0.95
+        },
+        "9x16": {
+          "x": 0,
+          "sc": 0.75
+        }
+      },
+      "vo": "Y vos, ¿dónde dormís? Contame en los comentarios."
+    },
+    {
+      "id": "09",
+      "kind": "cierre",
+      "min": 4.2,
+      "short": true,
+      "kia": {
+        "pose": "SENTADA",
+        "x": -120,
+        "moves": [
+          {
+            "to": "APRIETA",
+            "at": 0.7,
+            "dur": 0.2
+          },
+          {
+            "to": "CONTENTA",
+            "at": 1.4,
+            "dur": 0.2
+          },
+          {
+            "to": "DORMIDA_SENTADA",
+            "at": 2.3,
+            "dur": 0.7
+          }
+        ],
+        "9x16": {
+          "x": -150,
+          "sc": 0.95
+        }
+      },
+      "props": [
+        {
+          "tipo": "suscribite",
+          "pos": [
+            150,
+            -60
+          ],
+          "size": 420,
+          "at": 0.3,
+          "mov": [
+            {
+              "at": 0.8,
+              "sc": 0.9,
+              "dur": 0.1
+            },
+            {
+              "at": 0.92,
+              "sc": 1,
+              "dur": 0.3,
+              "ease": "back.out(3)"
+            }
+          ],
+          "9x16": {
+            "pos": [
+              130,
+              -90
+            ],
+            "size": 330
+          }
+        },
+        {
+          "tipo": "campana",
+          "pos": [
+            420,
+            -60
+          ],
+          "size": 110,
+          "at": 0.95,
+          "loop": "sacude",
+          "9x16": {
+            "pos": [
+              130,
+              -260
+            ]
+          }
+        }
+      ],
+      "efectos": [
+        {
+          "tipo": "zzz",
+          "at": 3
+        }
+      ],
+      "sfx": [
+        {
+          "id": "campanita",
+          "at": 1
+        },
+        {
+          "id": "bostezo",
+          "at": 2.2
+        }
+      ],
+      "vo": "¡Suscribite, que yo me voy a dormir!"
+    }
+  ],
+  "miniatura": {
+    "escena": "hook",
+    "titulo": {
+      "texto": "TOP 5",
+      "bajada": "Lugares para dormir",
+      "linea": ""
+    },
+    "kia": {
+      "pose": "DORMIDA_PANZA_ARRIBA",
+      "y": -150,
+      "sombra": false,
+      "16x9": {
+        "x": -400,
+        "sc": 1.15
+      },
+      "9x16": {
+        "x": 0,
+        "y": -130,
+        "sc": 1
+      }
+    },
+    "props": [
+      {
+        "tipo": "cama",
+        "pos": [
+          -430,
+          0
+        ],
+        "size": 760,
+        "9x16": {
+          "pos": [
+            -20,
+            0
+          ],
+          "size": 640
+        }
+      }
+    ],
+    "efectos": [
+      {
+        "tipo": "zzz",
+        "at": 0.3
+      }
+    ]
+  },
+  "youtube": {
+    "16x9": {
+      "titulo": "Mis 5 lugares favoritos para dormir 😴 | Ranking oficial de Kia",
+      "descripcion": "🐶 Soy experta en dormir: unas dieciocho horas por día. Así que te traigo mi ranking oficial.\n\nDel almohadón clásico al rayito de sol que se mueve toda la tarde, la ropa recién lavada y la cama de los humanos (que dicen que es de ellos, no sé por qué). ¿Y el número uno? Mirá hasta el final 😏\n\n🐾 Mi ranking:\n🐾 5. El almohadón\n🐾 4. El rayito de sol\n🐾 3. La ropa recién lavada\n🐾 2. La cama de los humanos\n🐾 1. Donde me agarre el sueño\n\nY vos, ¿dónde dormís? Contame en los comentarios 👇\n\n{{CIERRE}}\n\n#Kia #BulldogFrances #Frenchie #Dormir #Perros",
+      "tags": [
+        "kia",
+        "bulldog francés",
+        "french bulldog",
+        "frenchie",
+        "perro gracioso",
+        "perros graciosos",
+        "mascotas",
+        "perra que se cree humana",
+        "videos de perros",
+        "animación de perro",
+        "perro dormilón",
+        "dónde duermen los perros",
+        "ranking"
+      ]
+    },
+    "9x16": {
+      "titulo": "Mis 5 lugares para dormir 😴 (el 1 te va a sorprender) #Shorts",
+      "descripcion": "🐶 Ranking oficial de Kia: los mejores lugares para dormir.\n\nAlmohadón, rayito de sol, ropa recién lavada, la cama de los humanos… ¿y el número uno? 😏\n\n🐾 5. Almohadón · 4. Rayito de sol · 3. Ropa lavada · 2. Cama de los humanos · 1. Donde me agarre el sueño\n\n{{CIERRE}}\n\n#Kia #BulldogFrances #Frenchie #Shorts #Perros",
+      "tags": [
+        "kia",
+        "bulldog francés",
+        "french bulldog",
+        "frenchie",
+        "perro gracioso",
+        "perros graciosos",
+        "mascotas",
+        "perra que se cree humana",
+        "videos de perros",
+        "animación de perro",
+        "perro dormilón",
+        "shorts de perros"
+      ]
+    }
+  }
+}

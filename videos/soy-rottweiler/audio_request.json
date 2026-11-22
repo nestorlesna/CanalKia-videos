@@ -1,0 +1,36 @@
+{
+  "provider": "piper",
+  "voice": "es_AR-daniela-high",
+  "pitch": 1.14,
+  "speed": 1.12,
+  "lines": [
+    {
+      "id": "01",
+      "text": "Entre nosotros: yo no soy buldog francés. Soy rotváiler."
+    },
+    {
+      "id": "02",
+      "text": "Estoy durmiendo tranquila en mi almohadón… y de repente, ¡un ruido en el pasillo!"
+    },
+    {
+      "id": "03",
+      "text": "Salgo disparada como una flecha. Nadie pasa por mi pasillo sin permiso."
+    },
+    {
+      "id": "04",
+      "text": "Me pongo en modo rotváiler: pecho inflado, cara de mala, y mi sombra gigante."
+    },
+    {
+      "id": "05",
+      "text": "Pero cuando la puerta se abre… ¡mejor me voy!"
+    },
+    {
+      "id": "06",
+      "text": "Era papá. Bueno: rotváiler de bolsillo… pero rotváiler."
+    },
+    {
+      "id": "07",
+      "text": "Si vos también sos más valiente de lo que parecés, ¡suscribite!"
+    }
+  ]
+}

@@ -51,6 +51,10 @@ para la mecánica común (heredoc, `contentHash`, `until: "end"`, `npx --prefer-
 | 10-18 | presentacion-kia | Avisos `content_overlap` de las letras Z entre sí (nivel info) | intencional (los Zzz se cruzan al subir): ignorar |
 | 10-18 | presentacion-kia | Objetos con `cue` (sin `at`) se veían desde el principio de la escena (el aro antes de que Kia se dé vuelta, la sombra antes de "rottweiler") | builder: un prop está oculto hasta su entrada si tiene `at` **o** `cue` |
 | 10-18 | presentacion-kia | Objetos SVG con pop/loop (`transformOrigin` 50% 50%) quedaban corridos hacia arriba a la izquierda ~0,6 × su medio tamaño (el aro fuera de la panza) | GSAP `smoothOrigin` compensaba el cambio de origen medido con la escena oculta: `runtime.js` pone `smoothOrigin: false`. Ahora `pos` es exacto (las fichas ajustadas a ojo antes de este arreglo pueden moverse) |
+| 10-18 | lo-que-se-le-cae-a-mama | El torso de mamá (humano alto a la izquierda en 9:16) tapaba el logo de la barra superior | `styles.css`: `#topbar` y `#progress` con `z-index: 5`, siempre arriba del escenario |
+| 10-18 | ranking-lugares-dormir | El "rayito de sol" con `pos y 0` quedaba sobre la pared (amarillo sobre amarillo, no se veía) | los objetos que van "en el piso" (manchas, alfombras) llevan `pos y ≈ +60…+70`: así caen en la franja ocre |
+| 10-18 | ranking-lugares-dormir | Zzz de Kia acostada arriba de un objeto (almohadón, cama) subían hasta el cartel en 16:9 | efecto `zzz` con `alto` 90–110 y `dy` positivo cuando Kia está elevada (`y` negativa) |
+| 10-18 | (iconos) | Faltaban lugares para dormir | íconos nuevos `sol` (mancha de luz en el piso), `ropa` (pila de ropa) y `cama` (cama humana de perfil) |
 
 ## Pendientes / ideas
 

@@ -1,0 +1,536 @@
+{
+  "slug": "soy-rottweiler",
+  "titulo": "Soy rottweiler (el pasillo)",
+  "tipo": "animado",
+  "formatos": [
+    "9x16"
+  ],
+  "musica": "ukelele.wav",
+  "comida": false,
+  "revisado": false,
+  "notas": "Short. Kia duerme, escucha un ruido, corre al pasillo, se pone en modo rottweiler con su sombra gigante y huye cuando se abre la puerta (era papá).",
+  "frames": [
+    {
+      "id": "01",
+      "kind": "hook",
+      "min": 3.6,
+      "titulo": {
+        "texto": "KIA",
+        "bajada": "Rottweiler (de bolsillo)",
+        "linea": "Un perro feroz. Más o menos."
+      },
+      "kia": {
+        "pose": "SENTADA",
+        "entra": "salto",
+        "moves": [
+          {
+            "to": "RUDA",
+            "at": 2.6,
+            "dur": 0.3
+          }
+        ]
+      },
+      "sfx": [
+        {
+          "id": "boing",
+          "at": 0.75
+        }
+      ],
+      "vo": "Entre nosotros: yo no soy bulldog francés. Soy rottweiler."
+    },
+    {
+      "id": "02",
+      "kind": "escena",
+      "min": 4.6,
+      "cartel": {
+        "texto": "¿QUÉ FUE ESO?",
+        "chico": true,
+        "cue": "ruido"
+      },
+      "kia": {
+        "pose": "DORMIDA",
+        "y": -40,
+        "sombra": false,
+        "moves": [
+          {
+            "cut": "SENTADA",
+            "at": 3,
+            "set": {
+              "el": -10,
+              "er": -10,
+              "y": -40
+            }
+          },
+          {
+            "set": {
+              "lx": 1,
+              "ly": -0.3
+            },
+            "at": 3.4,
+            "dur": 0.2
+          }
+        ]
+      },
+      "props": [
+        {
+          "tipo": "almohadon",
+          "pos": [
+            0,
+            0
+          ],
+          "size": 440
+        }
+      ],
+      "efectos": [
+        {
+          "tipo": "exclamacion",
+          "at": 3.15
+        }
+      ],
+      "sfx": [
+        {
+          "id": "ronquido",
+          "at": 0.3
+        },
+        {
+          "id": "pop",
+          "at": 3.1
+        }
+      ],
+      "vo": "Estoy durmiendo tranquila en mi almohadón… y de repente, ¡un ruido en el pasillo!"
+    },
+    {
+      "id": "03",
+      "kind": "escena",
+      "cartel": {
+        "texto": "PASILLO VIGILADO",
+        "chico": true,
+        "at": 0.3
+      },
+      "kia": {
+        "pose": "CORRE_A",
+        "x": -380,
+        "sc": 0.85,
+        "moves": [
+          {
+            "loop": [
+              "CORRE_B",
+              "CORRE_A"
+            ],
+            "step": 0.17,
+            "at": 0,
+            "until": 2.5
+          },
+          {
+            "set": {
+              "x": -60
+            },
+            "at": 0,
+            "dur": 2.5,
+            "ease": "power1.out"
+          },
+          {
+            "to": "PARADA",
+            "at": 2.55,
+            "dur": 0.2
+          },
+          {
+            "set": {
+              "el": -10,
+              "tw": 30
+            },
+            "at": 2.8,
+            "dur": 0.2
+          }
+        ]
+      },
+      "props": [
+        {
+          "tipo": "puerta",
+          "pos": [
+            230,
+            0
+          ],
+          "size": 200
+        }
+      ],
+      "efectos": [
+        {
+          "tipo": "velocidad",
+          "at": 0.15,
+          "out": 2.5
+        }
+      ],
+      "sfx": [
+        {
+          "id": "whoosh",
+          "at": 0.1
+        }
+      ],
+      "vo": "Salgo disparada como una flecha. Nadie pasa por mi pasillo sin permiso."
+    },
+    {
+      "id": "04",
+      "kind": "escena",
+      "min": 5.8,
+      "cartel": {
+        "texto": "MODO ROTTWEILER",
+        "at": 0.3
+      },
+      "kia": {
+        "pose": "SENTADA",
+        "x": -60,
+        "sc": 0.95,
+        "moves": [
+          {
+            "to": "RUDA",
+            "at": 0.6,
+            "dur": 0.35
+          },
+          {
+            "set": {
+              "ch": 1.3,
+              "sq": 1.1
+            },
+            "at": 1.4,
+            "dur": 0.4
+          },
+          {
+            "to": "LADRA_FRENTE",
+            "at": 4.5,
+            "dur": 0.12
+          },
+          {
+            "seq": [
+              [
+                "RUDA",
+                0.2
+              ],
+              [
+                "LADRA_FRENTE",
+                0.2
+              ]
+            ],
+            "at": 4.7,
+            "until": "end"
+          }
+        ]
+      },
+      "props": [
+        {
+          "tipo": "puerta",
+          "pos": [
+            230,
+            0
+          ],
+          "size": 200
+        },
+        {
+          "tipo": "sombra",
+          "pos": [
+            -110,
+            -10
+          ],
+          "size": 720,
+          "cue": "sombra",
+          "entra": "fade"
+        }
+      ],
+      "globos": [
+        {
+          "texto": "¡GUAU!",
+          "at": 4.5,
+          "sacude": true,
+          "tam": 60,
+          "pos": [
+            60,
+            -560
+          ]
+        }
+      ],
+      "sfx": [
+        {
+          "id": "ladrido-doble",
+          "at": 4.5
+        }
+      ],
+      "vo": "Me pongo en modo rottweiler: pecho inflado, cara de mala, y mi sombra gigante."
+    },
+    {
+      "id": "05",
+      "kind": "escena",
+      "min": 3.8,
+      "cartel": {
+        "texto": "¡SE ABRIÓ!",
+        "chico": true,
+        "cue": "abre"
+      },
+      "kia": {
+        "pose": "RUDA",
+        "x": -60,
+        "sc": 0.95,
+        "moves": [
+          {
+            "to": "CONFUNDIDA",
+            "at": 0.9,
+            "dur": 0.2
+          },
+          {
+            "cut": "CORRE_A",
+            "at": 1.6,
+            "set": {
+              "fx": -1,
+              "sc": 0.85
+            }
+          },
+          {
+            "loop": [
+              "CORRE_B",
+              "CORRE_A"
+            ],
+            "step": 0.15,
+            "at": 1.75,
+            "until": "end"
+          },
+          {
+            "set": {
+              "x": -700
+            },
+            "at": 1.75,
+            "dur": 1.3,
+            "ease": "power2.in"
+          }
+        ]
+      },
+      "props": [
+        {
+          "tipo": "puerta",
+          "pos": [
+            230,
+            0
+          ],
+          "size": 200,
+          "out": 0.6
+        },
+        {
+          "tipo": "humano",
+          "quien": "papa",
+          "pos": [
+            560,
+            0
+          ],
+          "fx": -1,
+          "camina": 1.4,
+          "mov": [
+            {
+              "at": 0.5,
+              "pos": [
+                250,
+                0
+              ],
+              "dur": 1.2,
+              "ease": "power1.out"
+            }
+          ]
+        }
+      ],
+      "efectos": [
+        {
+          "tipo": "sudor",
+          "at": 1
+        }
+      ],
+      "sfx": [
+        {
+          "id": "whoosh",
+          "at": 1.7
+        }
+      ],
+      "vo": "Pero cuando la puerta se abre… ¡mejor me voy!"
+    },
+    {
+      "id": "06",
+      "kind": "escena",
+      "min": 4.2,
+      "cartel": {
+        "texto": "ROTTWEILER DE BOLSILLO",
+        "chico": true,
+        "cue": "bueno"
+      },
+      "kia": {
+        "pose": "MIRA",
+        "x": -40,
+        "y": -40,
+        "sc": 0.85,
+        "sombra": false,
+        "moves": [
+          {
+            "seq": [
+              [
+                "MIRA_B",
+                0.7
+              ],
+              [
+                "MIRA",
+                0.7
+              ]
+            ],
+            "at": 0.8,
+            "until": "end"
+          }
+        ]
+      },
+      "props": [
+        {
+          "tipo": "almohadon",
+          "pos": [
+            -40,
+            0
+          ],
+          "size": 640,
+          "z": "frente"
+        },
+        {
+          "tipo": "humano",
+          "quien": "papa",
+          "pos": [
+            250,
+            0
+          ],
+          "fx": -1
+        }
+      ],
+      "efectos": [
+        {
+          "tipo": "sudor",
+          "at": 0.4
+        }
+      ],
+      "vo": "Era papá. Bueno: rottweiler de bolsillo… pero rottweiler."
+    },
+    {
+      "id": "07",
+      "kind": "cierre",
+      "min": 4.4,
+      "kia": {
+        "pose": "RUDA",
+        "x": -150,
+        "sc": 0.95,
+        "moves": [
+          {
+            "to": "CONTENTA",
+            "at": 1.6,
+            "dur": 0.25
+          },
+          {
+            "to": "APRIETA",
+            "at": 2.8,
+            "dur": 0.2
+          },
+          {
+            "to": "LADRA_FRENTE",
+            "at": 3.5,
+            "dur": 0.15
+          },
+          {
+            "to": "CONTENTA",
+            "at": 3.9,
+            "dur": 0.2
+          }
+        ]
+      },
+      "props": [
+        {
+          "tipo": "suscribite",
+          "pos": [
+            130,
+            -90
+          ],
+          "size": 330,
+          "at": 0.3,
+          "mov": [
+            {
+              "at": 2.9,
+              "sc": 0.9,
+              "dur": 0.1
+            },
+            {
+              "at": 3.02,
+              "sc": 1,
+              "dur": 0.3,
+              "ease": "back.out(3)"
+            }
+          ]
+        },
+        {
+          "tipo": "campana",
+          "pos": [
+            130,
+            -260
+          ],
+          "size": 110,
+          "at": 3.05,
+          "loop": "sacude"
+        }
+      ],
+      "sfx": [
+        {
+          "id": "campanita",
+          "at": 3.05
+        },
+        {
+          "id": "ladrido",
+          "at": 3.5
+        }
+      ],
+      "vo": "Si vos también sos más valiente de lo que parecés, ¡suscribite!"
+    }
+  ],
+  "miniatura": {
+    "escena": "04",
+    "cartel": {
+      "texto": "SOY ROTTWEILER",
+      "at": 0.1
+    },
+    "kia": {
+      "pose": "RUDA",
+      "x": -40,
+      "sc": 1.05,
+      "set": {
+        "ch": 1.3,
+        "sq": 1.1
+      }
+    },
+    "props": [
+      {
+        "tipo": "sombra",
+        "pos": [
+          -120,
+          -10
+        ],
+        "size": 640
+      }
+    ],
+    "globos": []
+  },
+  "youtube": {
+    "9x16": {
+      "titulo": "Soy rottweiler 🐶 (hasta que se abre la puerta) #Shorts",
+      "descripcion": "🐶 Entre nosotros: no soy bulldog francés. Soy rottweiler.\n\nEscucho un ruido en el pasillo, salgo disparada, inflo el pecho y mi sombra se vuelve gigante. Nadie me para… salvo una puerta que se abre 😅\n\n🐾 Nivel de ferocidad: rottweiler de bolsillo. Pero rottweiler.\n\n{{CIERRE}}\n\n#Kia #BulldogFrances #Frenchie #Shorts #Perros",
+      "tags": [
+        "kia",
+        "bulldog francés",
+        "french bulldog",
+        "frenchie",
+        "perro gracioso",
+        "perros graciosos",
+        "mascotas",
+        "perra que se cree humana",
+        "videos de perros",
+        "animación de perro",
+        "perro que se cree rottweiler",
+        "shorts de perros"
+      ]
+    }
+  }
+}

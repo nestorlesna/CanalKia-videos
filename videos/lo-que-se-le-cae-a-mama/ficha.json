@@ -1,0 +1,631 @@
+{
+  "slug": "lo-que-se-le-cae-a-mama",
+  "titulo": "Lo que se le cae a mamá",
+  "tipo": "animado",
+  "formatos": [
+    "9x16"
+  ],
+  "musica": "ukelele.wav",
+  "comida": true,
+  "revisado": false,
+  "notas": "Short. Kia de guardia abajo de la mesada: atrapa zanahoria y pollito (10/10), una cuchara (0/10) y una manzana sin semillas que le cae en la cabeza. Solo comida apta para perros en pantalla.",
+  "frames": [
+    {
+      "id": "01",
+      "kind": "hook",
+      "min": 3.4,
+      "titulo": {
+        "texto": "KIA",
+        "bajada": "Guardia en la cocina",
+        "linea": "Lo que se le cae a mamá"
+      },
+      "kia": {
+        "pose": "SENTADA",
+        "entra": "salto",
+        "moves": [
+          {
+            "to": "SALUDO",
+            "at": 1,
+            "dur": 0.3
+          },
+          {
+            "seq": [
+              [
+                "SALUDO_B",
+                0.28
+              ],
+              [
+                "SALUDO",
+                0.28
+              ]
+            ],
+            "at": 1.3,
+            "until": "end"
+          }
+        ]
+      },
+      "sfx": [
+        {
+          "id": "boing",
+          "at": 0.75
+        }
+      ],
+      "vo": "Cuando mamá cocina, yo hago guardia."
+    },
+    {
+      "id": "02",
+      "kind": "escena",
+      "min": 4.4,
+      "cartel": {
+        "texto": "MODO GUARDIA",
+        "chico": true,
+        "at": 0.3
+      },
+      "kia": {
+        "pose": "SENTADA",
+        "x": 110,
+        "sc": 0.9,
+        "set": {
+          "lx": -0.4,
+          "ly": -1
+        },
+        "moves": [
+          {
+            "set": {
+              "ht": 12,
+              "el": 14
+            },
+            "at": 1.6,
+            "dur": 0.3
+          },
+          {
+            "set": {
+              "ht": -8,
+              "el": 0,
+              "er": 14
+            },
+            "at": 2.6,
+            "dur": 0.3
+          }
+        ]
+      },
+      "props": [
+        {
+          "tipo": "mesada",
+          "pos": [
+            -210,
+            0
+          ],
+          "size": 400
+        },
+        {
+          "tipo": "olla",
+          "pos": [
+            -250,
+            -290
+          ],
+          "size": 140
+        },
+        {
+          "tipo": "humano",
+          "quien": "mama",
+          "pos": [
+            -170,
+            0
+          ]
+        }
+      ],
+      "efectos": [
+        {
+          "tipo": "exclamacion",
+          "cue": "arriba"
+        }
+      ],
+      "vo": "Me siento abajo de la mesada y no me muevo ni un pelito. Ojos arriba, siempre."
+    },
+    {
+      "id": "03",
+      "kind": "escena",
+      "min": 3.8,
+      "cartel": {
+        "texto": "ZANAHORIA 10/10",
+        "icono": "zanahoria",
+        "chico": true,
+        "at": 1
+      },
+      "kia": {
+        "pose": "COME",
+        "x": 110,
+        "sc": 0.9,
+        "moves": [
+          {
+            "to": "COME_B",
+            "at": 0.6,
+            "dur": 0.18,
+            "ease": "power2.out"
+          },
+          {
+            "to": "MASTICA",
+            "at": 0.9,
+            "dur": 0.2
+          },
+          {
+            "seq": [
+              [
+                "CONTENTA",
+                0.22
+              ],
+              [
+                "MASTICA",
+                0.22
+              ]
+            ],
+            "at": 1.15,
+            "until": "end"
+          }
+        ]
+      },
+      "props": [
+        {
+          "tipo": "mesada",
+          "pos": [
+            -210,
+            0
+          ],
+          "size": 400
+        },
+        {
+          "tipo": "humano",
+          "quien": "mama",
+          "pos": [
+            -170,
+            0
+          ]
+        },
+        {
+          "tipo": "zanahoria",
+          "pos": [
+            110,
+            -270
+          ],
+          "size": 110,
+          "at": 0.1,
+          "entra": "cae",
+          "dur": 0.5,
+          "alto": 700,
+          "out": 0.75
+        }
+      ],
+      "efectos": [
+        {
+          "tipo": "estrellas",
+          "at": 0.75
+        }
+      ],
+      "sfx": [
+        {
+          "id": "mordisco",
+          "at": 0.7
+        }
+      ],
+      "vo": "¡Zanahoria! Crocante, rica y sana. Diez puntos."
+    },
+    {
+      "id": "04",
+      "kind": "escena",
+      "min": 4,
+      "cartel": {
+        "texto": "POLLITO 10/10",
+        "icono": "pollo",
+        "chico": true,
+        "at": 1
+      },
+      "kia": {
+        "pose": "COME",
+        "x": 110,
+        "sc": 0.9,
+        "moves": [
+          {
+            "to": "COME_B",
+            "at": 0.6,
+            "dur": 0.18,
+            "ease": "power2.out"
+          },
+          {
+            "to": "MASTICA",
+            "at": 0.9,
+            "dur": 0.2
+          },
+          {
+            "seq": [
+              [
+                "CONTENTA",
+                0.22
+              ],
+              [
+                "MASTICA",
+                0.22
+              ]
+            ],
+            "at": 1.15,
+            "until": "end"
+          }
+        ]
+      },
+      "props": [
+        {
+          "tipo": "mesada",
+          "pos": [
+            -210,
+            0
+          ],
+          "size": 400
+        },
+        {
+          "tipo": "humano",
+          "quien": "mama",
+          "pos": [
+            -170,
+            0
+          ]
+        },
+        {
+          "tipo": "pollo",
+          "pos": [
+            110,
+            -270
+          ],
+          "size": 100,
+          "at": 0.1,
+          "entra": "cae",
+          "dur": 0.5,
+          "alto": 700,
+          "out": 0.75
+        }
+      ],
+      "efectos": [
+        {
+          "tipo": "corazones",
+          "at": 1,
+          "pos": [
+            110,
+            -420
+          ]
+        }
+      ],
+      "sfx": [
+        {
+          "id": "mordisco",
+          "at": 0.7
+        }
+      ],
+      "vo": "¡Pollito! Hervido, sin hueso y sin condimentos. Mamá sabe."
+    },
+    {
+      "id": "05",
+      "kind": "escena",
+      "min": 3.8,
+      "cartel": {
+        "texto": "CUCHARA 0/10",
+        "icono": "cruz",
+        "chico": true,
+        "cue": "cero"
+      },
+      "kia": {
+        "pose": "COME",
+        "x": 110,
+        "sc": 0.9,
+        "moves": [
+          {
+            "to": "CONFUNDIDA",
+            "at": 0.9,
+            "dur": 0.3
+          },
+          {
+            "set": {
+              "lx": 1,
+              "ly": 0.8
+            },
+            "at": 1.3,
+            "dur": 0.2
+          }
+        ]
+      },
+      "props": [
+        {
+          "tipo": "mesada",
+          "pos": [
+            -210,
+            0
+          ],
+          "size": 400
+        },
+        {
+          "tipo": "humano",
+          "quien": "mama",
+          "pos": [
+            -170,
+            0
+          ]
+        },
+        {
+          "tipo": "cuchara",
+          "pos": [
+            250,
+            -40
+          ],
+          "size": 90,
+          "rot": 70,
+          "at": 0.1,
+          "entra": "cae",
+          "dur": 0.8,
+          "alto": 800
+        }
+      ],
+      "efectos": [
+        {
+          "tipo": "pregunta",
+          "at": 1
+        }
+      ],
+      "sfx": [
+        {
+          "id": "pop",
+          "at": 0.55
+        }
+      ],
+      "vo": "¿Una cuchara? Eso no se come. Cero puntos."
+    },
+    {
+      "id": "06",
+      "kind": "escena",
+      "min": 5,
+      "cartel": {
+        "texto": "MANZANA SIN SEMILLAS",
+        "icono": "manzana",
+        "chico": true,
+        "cue": "manzana"
+      },
+      "kia": {
+        "pose": "DORMIDA_SENTADA",
+        "x": 110,
+        "sc": 0.9,
+        "moves": [
+          {
+            "cut": "SENTADA",
+            "at": 1.65,
+            "set": {
+              "el": -10,
+              "er": -10,
+              "mo": 0.4
+            }
+          },
+          {
+            "set": {
+              "lx": 1,
+              "ly": 0.8,
+              "mo": 0
+            },
+            "at": 2.3,
+            "dur": 0.3
+          },
+          {
+            "to": "MASTICA",
+            "at": 3.4,
+            "dur": 0.2
+          },
+          {
+            "seq": [
+              [
+                "CONTENTA",
+                0.22
+              ],
+              [
+                "MASTICA",
+                0.22
+              ]
+            ],
+            "at": 3.6,
+            "until": "end"
+          }
+        ]
+      },
+      "props": [
+        {
+          "tipo": "mesada",
+          "pos": [
+            -210,
+            0
+          ],
+          "size": 400
+        },
+        {
+          "tipo": "humano",
+          "quien": "mama",
+          "pos": [
+            -170,
+            0
+          ]
+        },
+        {
+          "tipo": "manzana",
+          "pos": [
+            110,
+            -350
+          ],
+          "size": 90,
+          "at": 1.2,
+          "entra": "cae",
+          "dur": 0.45,
+          "alto": 700,
+          "ease": "power2.in",
+          "mov": [
+            {
+              "at": 1.7,
+              "pos": [
+                250,
+                -45
+              ],
+              "dur": 0.5,
+              "ease": "power1.in"
+            }
+          ],
+          "out": 3.4
+        }
+      ],
+      "efectos": [
+        {
+          "tipo": "estrellas",
+          "at": 1.65
+        }
+      ],
+      "sfx": [
+        {
+          "id": "ronquido",
+          "at": 0.2
+        },
+        {
+          "id": "boing",
+          "at": 1.6
+        },
+        {
+          "id": "mordisco",
+          "at": 3.35
+        }
+      ],
+      "vo": "Y si me duermo esperando… ¡paf! Manzana en la cabeza. Sin semillas, eso sí."
+    },
+    {
+      "id": "07",
+      "kind": "cierre",
+      "min": 4.4,
+      "kia": {
+        "pose": "SENTADA",
+        "x": -150,
+        "sc": 0.95,
+        "moves": [
+          {
+            "to": "APRIETA",
+            "at": 2.9,
+            "dur": 0.2
+          },
+          {
+            "to": "LADRA_FRENTE",
+            "at": 3.6,
+            "dur": 0.15
+          },
+          {
+            "to": "CONTENTA",
+            "at": 4,
+            "dur": 0.2
+          }
+        ]
+      },
+      "props": [
+        {
+          "tipo": "suscribite",
+          "pos": [
+            130,
+            -90
+          ],
+          "size": 330,
+          "at": 0.3,
+          "mov": [
+            {
+              "at": 3,
+              "sc": 0.9,
+              "dur": 0.1
+            },
+            {
+              "at": 3.12,
+              "sc": 1,
+              "dur": 0.3,
+              "ease": "back.out(3)"
+            }
+          ]
+        },
+        {
+          "tipo": "campana",
+          "pos": [
+            130,
+            -260
+          ],
+          "size": 110,
+          "at": 3.15,
+          "loop": "sacude"
+        }
+      ],
+      "sfx": [
+        {
+          "id": "campanita",
+          "at": 3.15
+        },
+        {
+          "id": "ladrido",
+          "at": 3.6
+        }
+      ],
+      "vo": "Ojo: no todo lo de la cocina es sano para los perros. ¡Suscribite!"
+    }
+  ],
+  "miniatura": {
+    "escena": "03",
+    "cartel": {
+      "texto": "¡SE CAYÓ!",
+      "at": 0.1
+    },
+    "kia": {
+      "pose": "COME",
+      "x": 110,
+      "sc": 1
+    },
+    "props": [
+      {
+        "tipo": "mesada",
+        "pos": [
+          -210,
+          0
+        ],
+        "size": 400
+      },
+      {
+        "tipo": "humano",
+        "quien": "mama",
+        "pos": [
+          -170,
+          0
+        ]
+      },
+      {
+        "tipo": "zanahoria",
+        "pos": [
+          130,
+          -420
+        ],
+        "size": 150,
+        "rot": -20
+      }
+    ],
+    "efectos": []
+  },
+  "youtube": {
+    "9x16": {
+      "titulo": "Lo que se le cae a mamá 🥕 (yo hago guardia) #Shorts",
+      "descripcion": "🐶 Cuando mamá cocina, yo hago guardia abajo de la mesada. No me muevo ni un pelito.\n\nZanahoria: diez puntos. Pollito: diez puntos. ¿Una cuchara? Cero. Y si me duermo esperando… ¡paf! manzana en la cabeza 🍎\n\n🐾 Ranking de la cocina: zanahoria 10/10 · pollito hervido sin hueso 10/10 · manzana sin semillas 9/10 · cuchara 0/10\n\n🥕 Ojo: no todo lo que comen los humanos es sano para los perros. Si dudás, preguntale a tu veterinario.\n\n{{CIERRE}}\n\n#Kia #BulldogFrances #Frenchie #Shorts #Perros",
+      "tags": [
+        "kia",
+        "bulldog francés",
+        "french bulldog",
+        "frenchie",
+        "perro gracioso",
+        "perros graciosos",
+        "mascotas",
+        "perra que se cree humana",
+        "videos de perros",
+        "animación de perro",
+        "perro en la cocina",
+        "shorts de perros"
+      ]
+    }
+  }
+}

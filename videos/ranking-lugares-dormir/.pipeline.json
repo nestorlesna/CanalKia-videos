@@ -1,0 +1,21 @@
+{
+  "voz": true,
+  "16x9": {
+    "composicion": true,
+    "duracion": 40.641,
+    "miniatura": true,
+    "check": true,
+    "renderizado": "2026-10-18",
+    "renderHash": "8047b425b3c6:kia",
+    "archivo": "ranking-lugares-dormir.16x9.mp4"
+  },
+  "9x16": {
+    "composicion": true,
+    "duracion": 35.791,
+    "miniatura": true,
+    "check": true,
+    "renderizado": "2026-10-18",
+    "renderHash": "8047b425b3c6:kia",
+    "archivo": "ranking-lugares-dormir.short.mp4"
+  }
+}
