@@ -1,0 +1,40 @@
+{
+  "provider": "piper",
+  "voice": "es_AR-daniela-high",
+  "pitch": 1.14,
+  "speed": 1.12,
+  "lines": [
+    {
+      "id": "01",
+      "text": "Esta es la historia de un salto. Un salto heroico. Un salto… que no llegó."
+    },
+    {
+      "id": "02",
+      "text": "Yo venía jugando a toda velocidad, vi el sillón y pensé: ese sillón es mío."
+    },
+    {
+      "id": "03",
+      "text": "Calculé la distancia, la altura, el viento… y salté."
+    },
+    {
+      "id": "04",
+      "text": "Llegué con las patas de adelante. Las de atrás opinaron distinto."
+    },
+    {
+      "id": "05",
+      "text": "Caí de panza y me doblé un poquito la pata. Nada grave, pero… ¡qué papelón!"
+    },
+    {
+      "id": "06",
+      "text": "Anduve renga un par de días. Mamá me revisó la patita y me llenó de mimos."
+    },
+    {
+      "id": "07",
+      "text": "Ya estoy perfecta. Y el sillón… sigue ahí. Mirándome."
+    },
+    {
+      "id": "08",
+      "text": "Si a tu perro le pasa, que lo vea el veterinario. ¡Y suscribite!"
+    }
+  ]
+}

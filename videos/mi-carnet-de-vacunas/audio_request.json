@@ -1,0 +1,36 @@
+{
+  "provider": "piper",
+  "voice": "es_AR-daniela-high",
+  "pitch": 1.14,
+  "speed": 1.12,
+  "lines": [
+    {
+      "id": "01",
+      "text": "Los humanos tienen documento. Yo tengo algo mejor: mi carnet de vacunas."
+    },
+    {
+      "id": "02",
+      "text": "Tiene mi nombre, mi peso y una pila de sellitos de colores."
+    },
+    {
+      "id": "03",
+      "text": "Cada sellito es una vacuna. O sea: un día de valentía."
+    },
+    {
+      "id": "04",
+      "text": "Mi hermano dice que el peso es lo que pesé. Yo digo que es un número cualquiera."
+    },
+    {
+      "id": "05",
+      "text": "Con este carnet puedo viajar, ir a la playa y entrar a cualquier lado."
+    },
+    {
+      "id": "06",
+      "text": "Bueno, a cualquier lado menos a la cocina cuando mamá dice que no."
+    },
+    {
+      "id": "07",
+      "text": "¿Tu perro tiene las vacunas al día? Contame. ¡Y suscribite!"
+    }
+  ]
+}

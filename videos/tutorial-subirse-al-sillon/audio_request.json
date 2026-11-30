@@ -1,0 +1,40 @@
+{
+  "provider": "piper",
+  "voice": "es_AR-daniela-high",
+  "pitch": 1.14,
+  "speed": 1.12,
+  "lines": [
+    {
+      "id": "01",
+      "text": "Bienvenidos a mi tutorial: cómo subirse a un sillón si tenés patas cortas."
+    },
+    {
+      "id": "02",
+      "text": "Paso uno: mirar el sillón con mucha seguridad."
+    },
+    {
+      "id": "03",
+      "text": "Paso dos: tomar carrera. Mucha carrera. Bueno, la que entre en el living."
+    },
+    {
+      "id": "04",
+      "text": "Paso tres: saltar con todo el corazón."
+    },
+    {
+      "id": "05",
+      "text": "Paso cuatro: si no llegaste, hacete la que querías quedarte en el piso."
+    },
+    {
+      "id": "06",
+      "text": "Este paso me lo salteé una vez y anduve renga dos días. No lo recomiendo."
+    },
+    {
+      "id": "07",
+      "text": "Paso cinco, el mejor: ladrar hasta que un humano te suba a upa."
+    },
+    {
+      "id": "08",
+      "text": "Fin del tutorial. Si te sirvió, ¡suscribite! Y si no, también."
+    }
+  ]
+}

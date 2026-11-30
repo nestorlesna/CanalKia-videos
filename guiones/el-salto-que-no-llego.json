@@ -1,0 +1,94 @@
+{
+  "slug": "el-salto-que-no-llego",
+  "titulo": "El salto que no llegó",
+  "tipo": "animado",
+  "formatos": ["9x16"],
+  "musica": "ukelele.wav",
+  "comida": false,
+  "revisado": false,
+  "notas": "HISTORIAS_KIA.md · A1 (REAL). Kia salta al sillón, no llega, se dobla la pata, anda renga y mamá la llena de mimos. El sillón 'la sigue mirando'. Aviso 🩺.",
+  "frames": [
+    { "id": "01", "kind": "hook", "min": 3.6,
+      "titulo": { "texto": "¡SALTO!", "bajada": "en cámara lenta", "linea": "Una historia de sillón" },
+      "kia": { "pose": "SENTADA", "entra": "salto",
+        "moves": [{ "to": "RUDA", "at": 2.0, "dur": 0.3 }, { "to": "CONFUNDIDA", "at": 3.3, "dur": 0.3 }] },
+      "efectos": [{ "tipo": "sudor", "at": 3.5 }],
+      "sfx": [{ "id": "boing", "at": 0.75 }],
+      "vo": "Esta es la historia de un salto. Un salto heroico. Un salto… que no llegó." },
+
+    { "id": "02", "kind": "escena",
+      "cartel": { "texto": "A TODA VELOCIDAD", "chico": true, "at": 0.3 },
+      "kia": { "pose": "CORRE_A", "x": -420, "sc": 0.8,
+        "moves": [{ "loop": ["CORRE_B", "CORRE_A"], "step": 0.17, "at": 0, "until": 2.4 },
+                  { "set": { "x": -150 }, "at": 0, "dur": 2.4, "ease": "power1.out" },
+                  { "to": "PARADA", "at": 2.45, "dur": 0.2 }, { "set": { "el": -12, "tw": 30 }, "at": 2.8, "dur": 0.2 }] },
+      "props": [{ "tipo": "sillon", "pos": [230, 0], "size": 560 }],
+      "efectos": [{ "tipo": "velocidad", "at": 0.15, "out": 2.4 }, { "tipo": "exclamacion", "cue": "mío" }],
+      "sfx": [{ "id": "whoosh", "at": 0.1 }],
+      "vo": "Yo venía jugando a toda velocidad, vi el sillón y pensé: ese sillón es mío." },
+
+    { "id": "03", "kind": "escena",
+      "cartel": { "texto": "CALCULANDO…", "chico": true, "at": 0.3 },
+      "kia": { "pose": "PARADA", "x": -150, "sc": 0.8, "set": { "br": 1, "eo": 0.6 },
+        "moves": [{ "set": { "ha": -10 }, "at": 0.6, "dur": 0.3 }, { "set": { "ha": 4 }, "at": 1.2, "dur": 0.3 }, { "set": { "ha": -6 }, "at": 1.8, "dur": 0.3 },
+                  { "to": "SALTA", "at": 2.45, "dur": 0.15 }, { "set": { "jy": -260, "x": -40 }, "at": 2.5, "dur": 0.55, "ease": "power2.out" }] },
+      "props": [{ "tipo": "sillon", "pos": [230, 0], "size": 560 }],
+      "efectos": [{ "tipo": "pregunta", "cue": "distancia", "out": 2.4 }],
+      "sfx": [{ "id": "whoosh", "at": 2.45 }],
+      "vo": "Calculé la distancia, la altura, el viento… y salté." },
+
+    { "id": "04", "kind": "escena", "min": 4.0,
+      "cartel": { "texto": "¡CASI!", "chico": true, "cue": "atrás" },
+      "kia": { "pose": "CUELGA", "x": -110, "y": -70, "sc": 0.8, "sombra": false,
+        "moves": [{ "seq": [["CUELGA_B", 0.18], ["CUELGA", 0.18]], "at": 0.3, "until": "end" }] },
+      "props": [{ "tipo": "sillon", "pos": [230, 0], "size": 560 }],
+      "efectos": [{ "tipo": "sudor", "at": 1.6 }],
+      "vo": "Llegué con las patas de adelante. Las de atrás opinaron distinto." },
+
+    { "id": "05", "kind": "escena", "min": 4.4,
+      "cartel": { "texto": "¡QUÉ PAPELÓN!", "chico": true, "cue": "papelón" },
+      "kia": { "pose": { "base": "DORMIDA_PLOP", "eo": 1, "tg": 0.5 }, "x": -60, "sc": 0.85,
+        "moves": [{ "cut": "SENTADA", "at": 1.7, "set": { "pl": 0.6, "ht": 10, "el": 30, "er": 8, "vd": 1 } },
+                  { "to": "CONFUNDIDA", "at": 3.4, "dur": 0.3, "set": { "pl": 0.6, "vd": 1 } }] },
+      "props": [{ "tipo": "sillon", "pos": [260, 0], "size": 560 }],
+      "efectos": [{ "tipo": "estrellas", "at": 0.25 }, { "tipo": "sudor", "cue": "papelón" }],
+      "sfx": [{ "id": "boing", "at": 0.15 }],
+      "vo": "Caí de panza y me doblé un poquito la pata. Nada grave, pero… ¡qué papelón!" },
+
+    { "id": "06", "kind": "escena", "min": 4.4,
+      "cartel": { "texto": "RENGA (UN POQUITO)", "chico": true, "at": 0.3 },
+      "kia": { "pose": { "base": "RENGA_A", "vd": 1 }, "x": -340, "sc": 0.8,
+        "moves": [{ "loop": [{ "base": "RENGA_B", "vd": 1 }, { "base": "RENGA_A", "vd": 1 }], "step": 0.32, "at": 0, "until": 2.2 },
+                  { "set": { "x": -110 }, "at": 0, "dur": 2.2, "ease": "power1.out" },
+                  { "cut": "SENTADA", "at": 2.3, "set": { "vd": 1, "pl": 0.4 } }, { "to": "CONTENTA", "at": 3.0, "dur": 0.3, "set": { "vd": 1 } }] },
+      "props": [{ "tipo": "humano", "quien": "mama", "pos": [520, 0], "fx": -1, "camina": 1.4, "mov": [{ "at": 0.4, "pos": [180, 0], "dur": 1.4, "ease": "power1.out" }] }],
+      "efectos": [{ "tipo": "corazones", "cue": "mimos" }],
+      "vo": "Anduve renga un par de días. Mamá me revisó la patita y me llenó de mimos." },
+
+    { "id": "07", "kind": "escena", "min": 3.8,
+      "cartel": { "texto": "EL SILLÓN ME MIRA", "chico": true, "cue": "sillón" },
+      "kia": { "pose": "SENTADA", "x": -150, "sc": 0.9, "set": { "lx": 1, "ly": -0.2 },
+        "moves": [{ "set": { "br": 1, "eo": 0.65, "ht": -6 }, "at": 1.4, "dur": 0.3 }] },
+      "props": [{ "tipo": "sillon", "pos": [240, 0], "size": 560, "loop": "late", "loopAt": 2.0 }],
+      "efectos": [{ "tipo": "exclamacion", "cue": "mirándome", "dx": 70 }],
+      "vo": "Ya estoy perfecta. Y el sillón… sigue ahí. Mirándome." },
+
+    { "id": "08", "kind": "cierre",
+      "vo": "Si a tu perro le pasa, que lo vea el veterinario. ¡Y suscribite!" }
+  ],
+
+  "miniatura": {
+    "escena": "04",
+    "cartel": { "texto": "¡CASI!", "at": 0.1 },
+    "kia": { "pose": "CUELGA", "x": -110, "y": -70, "sc": 0.85, "sombra": false },
+    "efectos": [{ "tipo": "sudor", "at": 0.1 }]
+  },
+
+  "youtube": {
+    "9x16": {
+      "titulo": "El salto que no llegó 🛋️ (y el papelón) #Shorts",
+      "descripcion": "🐶 Esta es la historia de un salto heroico… que no llegó.\n\nVenía jugando a toda velocidad, vi el sillón y salté. Las patas de adelante llegaron; las de atrás, no. Me doblé un poquito la pata, anduve renga un par de días y mamá me llenó de mimos 🛋️\n\n🐾 Estado actual: pata perfecta. Relación con el sillón: tensa.\n\n🩺 Esto es humor, no un consejo veterinario: ante cualquier duda con tu perro, consultá a tu veterinario.\n\n{{CIERRE}}\n\n#Kia #BulldogFrances #Frenchie #Shorts #Perros",
+      "tags": ["kia", "bulldog francés", "french bulldog", "frenchie", "perro gracioso", "perros graciosos", "mascotas", "perra que se cree humana", "videos de perros", "animación de perro", "perro salta al sillón", "shorts de perros"]
+    }
+  }
+}

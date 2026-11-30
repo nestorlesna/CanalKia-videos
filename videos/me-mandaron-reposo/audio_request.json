@@ -1,0 +1,44 @@
+{
+  "provider": "piper",
+  "voice": "es_AR-daniela-high",
+  "pitch": 1.14,
+  "speed": 1.12,
+  "lines": [
+    {
+      "id": "01",
+      "text": "Después de mi accidente con el sillón, me recetaron algo terrible: reposo."
+    },
+    {
+      "id": "02",
+      "text": "Reposo. O sea: quedarme quieta y dormir mucho."
+    },
+    {
+      "id": "03",
+      "text": "Esperá… ¿eso no es lo que hago todos los días?"
+    },
+    {
+      "id": "04",
+      "text": "Dormir."
+    },
+    {
+      "id": "05",
+      "text": "Dormir."
+    },
+    {
+      "id": "06",
+      "text": "Mi hermano me armó una cama con mantas, almohadón y la pelota azul de compañía."
+    },
+    {
+      "id": "07",
+      "text": "Dormir, con la pata en alto."
+    },
+    {
+      "id": "08",
+      "text": "Mañana me dan el alta. Una lástima: era la mejor paciente del mundo."
+    },
+    {
+      "id": "09",
+      "text": "¡Suscribite, que yo sigo en reposo!"
+    }
+  ]
+}

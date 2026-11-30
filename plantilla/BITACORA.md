@@ -56,6 +56,16 @@ para la mecánica común (heredoc, `contentHash`, `until: "end"`, `npx --prefer-
 | 10-18 | ranking-lugares-dormir | Zzz de Kia acostada arriba de un objeto (almohadón, cama) subían hasta el cartel en 16:9 | efecto `zzz` con `alto` 90–110 y `dy` positivo cuando Kia está elevada (`y` negativa) |
 | 10-18 | (iconos) | Faltaban lugares para dormir | íconos nuevos `sol` (mancha de luz en el piso), `ropa` (pila de ropa) y `cama` (cama humana de perfil) |
 
+| 11-29 | (kia) | Historias nuevas (HISTORIAS_KIA.md) pedían poses y accesorios que no existían | poses LAME_A/B, ESCONDIDA(_B), TRISTE, DIGNA(_A/_B), MOJADA, SACUDE_A/B, ESTORNUDA, SALTA, CUELGA(_B), RENGA_A/B, TIRA, OLFATEA(_B), NADA_A/B, VENTANILLA, CAVA_A/B; claves nuevas lk (lamer) y accesorios vd cl sv ar mj tu co an (opacidad) |
+| 11-29 | (kia) | LAME: la pata a la boca quedaba tapada por el cuerpo | pata extra (f0arm) dibujada encima del pecho cuando lk > 0 |
+| 11-29 | (iconos) | Faltaban ~55 objetos (sillón, valija, auto por dentro, playa, río, perros, veterinaria…) | sumados a iconos.mjs; hoja filtrada: `--iconos=a,b,c`. Auto: orden paisaje → arbol → vidrio → auto (el auto tiene el hueco de la ventanilla) |
+| 11-29 | mi-vacuna-anual | El ícono `cruz` (X roja) en la puerta de la veterinaria se leía como "prohibido" | ícono `vete` (cruz verde + huella, sin texto) para la veterinaria; `cruz` solo para "no / mal" |
+| 11-29 | kia-vs-el-sillon | Título del hook de 8 letras ("REVANCHA") se cortaba en 9:16 | `.titulo .t` con nowrap + data-fit: se achica solo |
+| 11-29 | tutorial-subirse-al-sillon | Las líneas de `velocidad` seguían titilando después de su `out` (el loop parpadea les devolvía la opacidad) | el loop termina en `out` (`end` en expandLoops) |
+| 11-29 | (cierre) | El cierre estándar se copiaba igual en cada ficha | `kind: cierre` sin props = cierre automático (botón, campanita, ladrido, Kia aprieta al final de la voz); `"auto": false` lo apaga |
+| 11-29 | (sfx) | Faltaban splash, slurp, estornudo, llaves, correa, bolsa, olas, viento, silbato | sintetizados con numpy: `python plantilla/sfx/generar-sfx.py` (propios). Revisar de oído |
+| 11-29 | mi-vacuna-anual | Check falló con `ERR_NETWORK_CHANGED` (GSAP y fuentes vienen de CDN) | no es de la ficha: repetir. Los renders también dependen de la red |
+
 ## Pendientes / ideas
 
 - Videos reales (`tipo: real | mixto`): formato previsto en `plantilla/README.md` (sección "Próximamente").

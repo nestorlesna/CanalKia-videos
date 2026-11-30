@@ -1,0 +1,40 @@
+{
+  "provider": "piper",
+  "voice": "es_AR-daniela-high",
+  "pitch": 1.14,
+  "speed": 1.12,
+  "lines": [
+    {
+      "id": "01",
+      "text": "Descubrí algo increíble: si rengueás, te dan mimos."
+    },
+    {
+      "id": "02",
+      "text": "Me doblé un poquito la pata saltando al sillón. Y de repente, todos me querían."
+    },
+    {
+      "id": "03",
+      "text": "Mimos de mamá. Mimos de papá. Y mi hermano me trajo el almohadón a la cama."
+    },
+    {
+      "id": "04",
+      "text": "Ya estaba curada, pero… ¿para qué contarles?"
+    },
+    {
+      "id": "05",
+      "text": "Seguí rengueando. Con la pata de atrás. No, con la de adelante. Bueno, con alguna."
+    },
+    {
+      "id": "06",
+      "text": "Hasta que papá agarró la pelota azul…"
+    },
+    {
+      "id": "07",
+      "text": "Y salí corriendo como una flecha. Con las cuatro patas. Me descubrieron."
+    },
+    {
+      "id": "08",
+      "text": "Curada al cien por ciento. Los mimos, igual, los sigo aceptando. ¡Suscribite!"
+    }
+  ]
+}

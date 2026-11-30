@@ -1,0 +1,40 @@
+{
+  "provider": "piper",
+  "voice": "es_AR-daniela-high",
+  "pitch": 1.14,
+  "speed": 1.12,
+  "lines": [
+    {
+      "id": "01",
+      "text": "El sillón me ganó una vez. Una sola. Hoy viene la revancha."
+    },
+    {
+      "id": "02",
+      "text": "Entrenamiento, día uno: saltar el almohadón. Superado."
+    },
+    {
+      "id": "03",
+      "text": "Día dos: subir un escalón. Superado. Con dos intentos, pero superado."
+    },
+    {
+      "id": "04",
+      "text": "Día tres: dormir para recuperar fuerzas."
+    },
+    {
+      "id": "05",
+      "text": "Llegó el día. Tomo carrera, miro el sillón, el sillón me mira…"
+    },
+    {
+      "id": "06",
+      "text": "Y papá me puso una escalerita al lado. ¿Así cualquiera, eh?"
+    },
+    {
+      "id": "07",
+      "text": "Subí escalón por escalón. Llegué. Y me dormí. Ganamos, sillón."
+    },
+    {
+      "id": "08",
+      "text": "Para los perros de patas cortas: escalerita y cero saltos locos. ¡Suscribite!"
+    }
+  ]
+}

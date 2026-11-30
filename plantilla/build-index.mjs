@@ -25,7 +25,8 @@ export const FORMATOS = {
   "16x9": { W: 1920, H: 1080, floorY: 850, sx: 960, ss: 1.2, cx: 960, cartelTop: 128, cartelW: 1560, safeL: 60, safeR: 60 },
   "9x16": { W: 1080, H: 1920, floorY: 1440, sx: 500, ss: 1.35, cx: 500, cartelTop: 290, cartelW: 880, subTop: 1590, safeL: 60, safeR: 140 },
 };
-export const SFX_VOL = { ladrido: 0.4, "ladrido-doble": 0.4, ronquido: 0.35, boing: 0.45, pop: 0.45, whoosh: 0.4, bostezo: 0.5, campanita: 0.45, mordisco: 0.55 };
+export const SFX_VOL = { ladrido: 0.4, "ladrido-doble": 0.4, ronquido: 0.35, boing: 0.45, pop: 0.45, whoosh: 0.4, bostezo: 0.5, campanita: 0.45, mordisco: 0.55,
+  splash: 0.4, slurp: 0.45, estornudo: 0.45, llaves: 0.35, correa: 0.35, bolsa: 0.35, olas: 0.22, viento: 0.2, silbato: 0.3 };
 
 export function identidadActiva(override) {
   const id = override || process.env.IDENTIDAD || readFileSync(join(HERE, "identidad", "activa.txt"), "utf8").trim();
@@ -130,11 +131,38 @@ const PROP_DEF = {
   puerta: { size: 230, z: "atras" }, sombra: { size: 620, z: "atras" }, mesada: { size: 560, z: "atras" }, pantalla: { size: 340, z: "atras" },
   almohadon: { size: 380, z: "atras" }, sol: { size: 460, z: "atras" }, ropa: { size: 380, z: "atras" }, cama: { size: 700, z: "atras" }, marco: { size: 300 }, suscribite: { size: 460 }, guau: { size: 300 }, olla: { size: 160, z: "atras" },
   pelota: { size: 90 }, polvo: { size: 160 }, camara: { size: 150 }, joystick: { size: 180 }, nube: { size: 200 }, velocidad: { size: 160 },
+  // banco de historias (HISTORIAS_KIA.md)
+  sillon: { size: 560, z: "atras" }, escalon: { size: 200, z: "atras" }, escalerita: { size: 300, z: "atras" }, mesa: { size: 600 }, cortina: { size: 300 },
+  noche: { size: 1600, z: "atras" }, playa: { size: 1600, z: "atras" }, paisaje: { size: 1200, z: "atras" }, vidrio: { size: 760, z: "atras" },
+  auto: { size: 1000, z: "atras" }, puente: { size: 900, z: "atras" }, "pozo-fondo": { size: 480, z: "atras" }, agua: { size: 1600 }, pozo: { size: 480 },
+  valija: { size: 240, z: "atras" }, "valija-abierta": { size: 460, z: "atras" }, banera: { size: 440, z: "atras" }, microfono: { size: 140 },
+  "mesa-vete": { size: 400, z: "atras" }, balanza: { size: 380, z: "atras" }, banco: { size: 560, z: "atras" }, gato: { size: 260, z: "atras" },
+  "perro-chico": { size: 230, z: "atras" }, "perro-panza": { size: 250, z: "atras" }, "perro-grande": { size: 380, z: "atras" },
+  "perro-grande-b": { size: 380, z: "atras" }, "perro-mediano": { size: 300, z: "atras" }, reja: { size: 720, z: "atras" }, arbol: { size: 220, z: "atras" },
+  ola: { size: 520, z: "atras" }, caracol: { size: 150, z: "atras" }, brazos: { size: 420 }, carnet: { size: 200 }, boton: { size: 240 }, volante: { size: 240 },
 };
+
+// Cierre estándar automático: un "cierre" sin props arma solo el botón SUSCRIBITE + campanita + ladrido y Kia aprieta
+// el botón justo al terminar la voz (receta 19 de la presentación). "auto": false lo desactiva.
+function cierreAuto(f, v) {
+  if (f.kind !== "cierre" || f.props || f.auto === false) return f;
+  const tp = r3(Math.max(1.2, (v ? VO_LEAD + v.duration_s : 2.6) - 0.45));
+  const out = { ...f, min: f.min ?? 3.6,
+    props: [{ tipo: "suscribite", pos: [150, -60], size: 420, at: 0.3, mov: [{ at: r3(tp + 0.1), sc: 0.9, dur: 0.1 }, { at: r3(tp + 0.22), sc: 1, dur: 0.3, ease: "back.out(3)" }], "9x16": { pos: [130, -90], size: 330 } },
+      { tipo: "campana", pos: [420, -60], size: 110, at: r3(tp + 0.25), loop: "sacude", "9x16": { pos: [130, -260] } }],
+    sfx: [...(f.sfx || []), { id: "campanita", at: r3(tp + 0.25) }, { id: "ladrido", at: r3(tp + 0.7) }] };
+  if (f.kia !== false) {
+    const k0 = f.kia || {};
+    out.kia = { pose: "SENTADA", x: -120, "9x16": { x: -150, sc: 0.95 }, ...k0,
+      moves: [...(k0.moves || []), { to: "APRIETA", at: tp, dur: 0.2 }, { to: "LADRA_FRENTE", at: r3(tp + 0.7), dur: 0.15 }, { to: "CONTENTA", at: r3(tp + 1.1), dur: 0.2 }] };
+  }
+  return out;
+}
 
 // ── Una escena: HTML del texto, escenario SVG, animaciones ────────────────────────────────────────────────────────
 function scene(f, ctx) {
   const { fmt, F, warn } = ctx;
+  f = cierreAuto(f, ctx.voice);
   const anims = [], loops = [], sfx = [];
   let n = 0;
   const uid = (p) => `${p}-${f.id}-${n++}`;
@@ -239,7 +267,7 @@ function scene(f, ctx) {
     } else if (e.tipo === "velocidad") {
       kfx.push(`<g transform="translate(${base[0]},${base[1]})${fxDir < 0 ? " scale(-1,1)" : ""}"><g id="${gid}" class="a-in">${iconoG("velocidad", e.size ?? 200).svg}</g></g>`);
       push(`#${gid}`, t0, "fade", { dur: 0.15 });
-      loops.push({ sel: `#${gid}`, at: t0 + 0.2, fx: "parpadea" });
+      loops.push({ sel: `#${gid}`, at: t0 + 0.2, fx: "parpadea", end: e.out });
       if (e.out != null) push(`#${gid}`, e.out, "out");
     } else if (e.tipo === "estrellas") {
       let html = "";
@@ -300,7 +328,7 @@ function scene(f, ctx) {
     push(`#${ids[1]}`, at({ at: t.bajadaAt }, 1.0), "up");
     push(`#${ids[2]}`, at({ at: t.lineaAt }, 1.4), "up");
     const fitW = fmt === "16x9" ? 960 : 880, org = fmt === "16x9" ? "0 0" : "50% 0";
-    text += `<div class="titulo ${t.mini ? "mini" : ""}"${t.top != null ? ` style="top:${t.top}px"` : ""}><div id="${ids[0]}" class="t a-in">${esc(t.texto ?? "KIA")}</div>${t.bajada ? `<div id="${ids[1]}" class="b a-in" data-fit="${fitW}" data-fit-origin="${org}">${rich(t.bajada)}</div>` : ""}${t.linea ? `<div id="${ids[2]}" class="l a-in" data-fit="${fitW}" data-fit-origin="${org}">${rich(t.linea)}</div>` : ""}</div>`;
+    text += `<div class="titulo ${t.mini ? "mini" : ""}"${t.top != null ? ` style="top:${t.top}px"` : ""}><div id="${ids[0]}" class="t a-in" data-fit="${fitW}" data-fit-origin="${org}">${esc(t.texto ?? "KIA")}</div>${t.bajada ? `<div id="${ids[1]}" class="b a-in" data-fit="${fitW}" data-fit-origin="${org}">${rich(t.bajada)}</div>` : ""}${t.linea ? `<div id="${ids[2]}" class="l a-in" data-fit="${fitW}" data-fit-origin="${org}">${rich(t.linea)}</div>` : ""}</div>`;
   }
   if (f.kind === "ranking") {
     const rid = uid("rank");
@@ -341,7 +369,7 @@ function scene(f, ctx) {
 function expandLoops(loops, dur) {
   const out = [];
   for (const l of loops) {
-    const end = dur - 0.15, t0 = l.at;
+    const end = Math.min(dur, l.end ?? Infinity) - 0.15, t0 = l.at; // l.end: el loop termina antes (velocidad con "out")
     if (t0 >= end) continue;
     if (l.fx === "rebota") {
       const hgt = l.alto ?? 160, half = 0.32;

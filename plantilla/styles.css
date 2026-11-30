@@ -44,7 +44,7 @@ html, body { overflow: hidden; background: var(--bg); }
 
 /* portada (hook): KIA gigante como el banner */
 .titulo { position: absolute; display: flex; flex-direction: column; color: var(--ink); }
-.titulo .t { font-family: var(--font-display); font-weight: 700; line-height: 0.9; letter-spacing: 2px; }
+.titulo .t { font-family: var(--font-display); font-weight: 700; line-height: 0.9; letter-spacing: 2px; white-space: nowrap; }
 .titulo .b { font-family: var(--font-display); font-weight: 700; line-height: 1.1; margin-top: 18px; white-space: nowrap; }
 .titulo .l { font-family: var(--font-body); font-weight: 500; line-height: 1.2; margin-top: 12px; white-space: nowrap; }
 .f16x9 .titulo { left: 900px; top: 280px; width: 960px; align-items: flex-start; }

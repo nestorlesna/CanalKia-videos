@@ -32,3 +32,5 @@ Bajados de Freesound vía Openverse (filtro `license=cc0`), recortados y normali
 | sfx/bostezo.wav | fangsie yawn | jinxycat49 | CC0 | https://freesound.org/s/490164/ |
 | sfx/campanita.wav | Soft-Notifications - Bell - Ding-Dong | LegitCheese | CC0 | https://freesound.org/s/571513/ |
 | sfx/mordisco.wav | carrotnom | j1987 | CC0 | https://freesound.org/s/106392/ |
+
+| sfx/splash, slurp, estornudo, llaves, correa, bolsa, olas, viento, silbato (.wav) | sintetizados localmente (plantilla/sfx/generar-sfx.py) | — | propio (generado) | — |

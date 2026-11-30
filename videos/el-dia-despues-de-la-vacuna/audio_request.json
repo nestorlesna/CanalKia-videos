@@ -1,0 +1,40 @@
+{
+  "provider": "piper",
+  "voice": "es_AR-daniela-high",
+  "pitch": 1.14,
+  "speed": 1.12,
+  "lines": [
+    {
+      "id": "01",
+      "text": "Después de la vacuna me dijeron: hoy, tranquila. Y yo me lo tomé muy en serio."
+    },
+    {
+      "id": "02",
+      "text": "Dormir."
+    },
+    {
+      "id": "03",
+      "text": "Me pusieron el almohadón en el rayito de sol. Servicio cinco estrellas."
+    },
+    {
+      "id": "04",
+      "text": "Dormir."
+    },
+    {
+      "id": "05",
+      "text": "Mi hermano preguntaba cada cinco minutos: ¿estás bien, Kía? Sí. Estoy durmiendo."
+    },
+    {
+      "id": "06",
+      "text": "Dormir… con ronquido de campeona."
+    },
+    {
+      "id": "07",
+      "text": "Al otro día, como nueva. Y con ganas de pelota."
+    },
+    {
+      "id": "08",
+      "text": "Si tu perro está raro después de una vacuna, consultá al veterinario. ¡Suscribite!"
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "provider": "piper",
+  "voice": "es_AR-daniela-high",
+  "pitch": 1.14,
+  "speed": 1.12,
+  "lines": [
+    {
+      "id": "01",
+      "text": "Hoy les cuento cómo fui la perra más valiente de la historia."
+    },
+    {
+      "id": "02",
+      "text": "Me llevaron a la veterinaria para mi vacuna de todos los años."
+    },
+    {
+      "id": "03",
+      "text": "Entré tranquila, sin temblar ni un poquito."
+    },
+    {
+      "id": "04",
+      "text": "Me subieron a la mesa y yo, mirando para otro lado, como una profesional."
+    },
+    {
+      "id": "05",
+      "text": "Un pinchacito y listo. Ni me enteré."
+    },
+    {
+      "id": "06",
+      "text": "Bueno, un poquito me enteré. Pero no lloré. Casi."
+    },
+    {
+      "id": "07",
+      "text": "Y después, premio: un pedacito de pollo y mimos de mi hermano."
+    },
+    {
+      "id": "08",
+      "text": "Vacunas al día, panza feliz. ¡Suscribite!"
+    }
+  ]
+}

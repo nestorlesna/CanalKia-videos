@@ -1,0 +1,36 @@
+{
+  "provider": "piper",
+  "voice": "es_AR-daniela-high",
+  "pitch": 1.14,
+  "speed": 1.12,
+  "lines": [
+    {
+      "id": "01",
+      "text": "¿Sabés por qué todos los años me llevan a vacunar? Te lo explico yo, que soy experta."
+    },
+    {
+      "id": "02",
+      "text": "Afuera hay bichitos invisibles que te pueden enfermar. No se ven, pero están."
+    },
+    {
+      "id": "03",
+      "text": "La vacuna le enseña a mi cuerpo a reconocerlos antes de que lleguen."
+    },
+    {
+      "id": "04",
+      "text": "Es como un entrenamiento: mi cuerpo practica, y después los bichitos rebotan."
+    },
+    {
+      "id": "05",
+      "text": "Por eso es una vez por año: para repasar. Como mi hermano antes de una prueba."
+    },
+    {
+      "id": "06",
+      "text": "El pinchacito dura un segundo. El escudo dura todo el año. Buen negocio."
+    },
+    {
+      "id": "07",
+      "text": "Vacunas al día, y a dormir tranquila. ¡Suscribite!"
+    }
+  ]
+}

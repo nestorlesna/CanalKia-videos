@@ -170,6 +170,20 @@ Uno por formato: `"youtube": { "16x9": { titulo, descripcion, tags }, "9x16": { 
   sin `<` ni `>`, aviso 🥕 si `comida: true`.
 - `salida/<slug>.youtube.txt` empieza con el recordatorio de AUDIENCIA ("hecho para niños"): lo decide el dueño del canal.
 
+### Agregados para el banco de historias (`HISTORIAS_KIA.md`, 11-29)
+
+- **Poses nuevas**: frente `LAME_A/B` `ESCONDIDA(_B)` `TRISTE` `DIGNA` `MOJADA` `SACUDE_A/B` `ESTORNUDA` · perfil `SALTA`
+  `CUELGA(_B)` `RENGA_A/B` `TIRA` `OLFATEA(_B)` `NADA_A/B` `VENTANILLA` `CAVA_A/B` `DIGNA_A/B`.
+- **Claves nuevas**: `lk` lamer (con `pr: 1`) · accesorios por opacidad: `vd` venda · `cl` collar · `sv` chaleco · `ar` arena ·
+  `mj` mojada · `tu` turbante · `co` corona · `an` anteojos. Ej.: `"pose": { "base": "RENGA_A", "vd": 1 }` (también en los loops).
+- **Objetos nuevos** (`--iconos=a,b`): sillon escalon escalerita mesa cortina noche valija valija-abierta bolsa llaves collar
+  correa-suelta banera toalla microfono carnet corona lupa anteojos chaleco venda palito olor bichito burbujas vete mesa-vete
+  balanza banco gato perro-chico perro-panza perro-grande perro-grande-b perro-mediano reja arbol paisaje vidrio auto boton
+  traba volante playa ola piedra pez caracol alga gaviota pozo pozo-fondo puente agua brazos. Veterinaria = `puerta` + `vete`.
+- **Cierre automático**: `{ "kind": "cierre", "vo": "…" }` sin `props` arma solo el botón SUSCRIBITE, la campanita y el ladrido.
+- **SFX nuevos** (`sfx/generar-sfx.py`): splash slurp estornudo llaves correa bolsa olas viento silbato.
+- `pose-lab` acepta `POSE:clave=valor` (ej. `SENTADA:sv=1:cl=1`).
+
 ## Voz, música y efectos
 
 - Voz: Piper + `es_AR-daniela-high`, **pitch 1,14 · speed 1,12** (`defaults.json`, elegida por el usuario). El pitch se

@@ -293,7 +293,9 @@ function iconSheet() {
   const dir = join(ROOT, "videos", "_iconos");
   bareProject(dir, "iconos");
   const ident = identidadActiva();
-  const cells = ICON_NAMES.map((n) => `<div class="c"><div class="pl">${icono(n)}</div><span>${n}</span></div>`).join("");
+  const only = optEq("--iconos");
+  const names = only ? only.split(",").filter((n) => ICON_NAMES.includes(n)) : ICON_NAMES;
+  const cells = names.map((n) => `<div class="c"><div class="pl">${icono(n)}</div><span>${n}</span></div>`).join("");
   writeFileSync(join(dir, "index.html"), `<!doctype html><html><head><meta charset="UTF-8"><link href="${ident.fonts}" rel="stylesheet"><style>${ident.css}
 *{margin:0;padding:0;box-sizing:border-box}html,body{width:1920px;height:1080px;background:var(--bg);overflow:hidden}#root{width:1920px;height:1080px;position:relative}
 .grid{position:absolute;inset:30px;display:flex;flex-wrap:wrap;gap:16px 12px;align-content:flex-start}.c{width:170px;display:flex;flex-direction:column;align-items:center;gap:6px;font:600 22px var(--font-body);color:var(--ink)}
@@ -303,7 +305,7 @@ function iconSheet() {
   rmSync(join(dir, "snapshots"), { recursive: true, force: true });
   sh(`${HF} snapshot . --at 0.5 --no-end --describe false`, dir);
   collectShots(dir);
-  console.log(`· íconos (${ICON_NAMES.length}): videos/_iconos/snapshots/`);
+  console.log(`· íconos (${names.length}): videos/_iconos/snapshots/`);
 }
 
 function concatWavs(dir, files, out, pip = true) {
@@ -378,7 +380,7 @@ function main() {
   if (has("--checklist") && !slug) return checklist();
   if (has("--pronunciacion")) return pronunciacion();
   if (has("--voz-muestras")) return vozMuestras();
-  if (has("--iconos")) return iconSheet();
+  if (has("--iconos") || optEq("--iconos")) return iconSheet();
   if (has("--kit")) return kit();
   if (!slug) {
     console.error("uso: node plantilla/make-video.mjs <slug> [--render | --miniatura | --info] [--formato=16x9|9x16|todos] | --checklist | --kit | --iconos | --pronunciacion | --voz-muestras");

@@ -24,6 +24,10 @@
 //   panza     l1..l4 patas para arriba (grados desde la vertical hacia arriba, + = hacia la cabeza) · ha giro de la cabeza
 //   vida      bf respiración (Hz) · ba amplitud (0 = quieta) · bk parpadeo automático (1/0) · ew orejitas que se
 //             mueven solas (1/0). La "vida" se calcula con el reloj de la escena (clk): determinista, sin Math.random.
+//   lamer     lk 0..1: la pata derecha (pr) va a la boca (vista 0). Usar con pr: 1.
+//   accesorios (opacidad 0..1, se pueden animar con "set"): vd venda en la pata (izq. de frente / del. cercana de
+//             perfil) · cl collar azul · sv chaleco salvavidas · ar arena pegada · mj gotitas (mojada) ·
+//             tu toalla-turbante (frente) · co corona · an anteojos de sol
 
 export const KIA_COLORS = {
   fur: "#D9965B", furFar: "#C07E46", belly: "#EDBE8C", line: "#2B1D14", mask: "#5A3A28", eye: "#1C120E",
@@ -32,7 +36,8 @@ export const KIA_COLORS = {
 };
 
 export const KIA_KEYS = ["v", "x", "y", "sc", "fx", "rot", "jy", "sq", "eo", "lx", "ly", "mo", "tg", "br", "bl", "el", "er",
-  "ht", "hx", "hy", "pl", "pr", "pw", "ch", "ha", "l1", "l2", "l3", "l4", "bt", "tw", "bf", "ba", "bk", "ew"];
+  "ht", "hx", "hy", "pl", "pr", "pw", "ch", "ha", "l1", "l2", "l3", "l4", "bt", "tw", "bf", "ba", "bk", "ew",
+  "lk", "vd", "cl", "sv", "ar", "mj", "tu", "co", "an"];
 // Claves de posición: las pone la escena (kia.x/y/sc/fx), las poses no las pisan.
 export const KIA_POS_KEYS = ["x", "y", "sc", "fx"];
 
@@ -40,6 +45,7 @@ export const KIA_DEFAULT = {
   v: 0, x: 0, y: 0, sc: 1, fx: 1, rot: 0, jy: 0, sq: 1, eo: 1, lx: 0, ly: 0, mo: 0, tg: 0, br: 0, bl: 0.85, el: 0, er: 0,
   ht: 0, hx: 0, hy: 0, pl: 0, pr: 0, pw: 0, ch: 0, ha: 0, l1: 0, l2: 0, l3: 0, l4: 0, bt: 0, tw: 0,
   bf: 0.45, ba: 1, bk: 1, ew: 1,
+  lk: 0, vd: 0, cl: 0, sv: 0, ar: 0, mj: 0, tu: 0, co: 0, an: 0,
 };
 
 // Poses: solo las claves que cambian respecto de KIA_DEFAULT. Las "_B" son la otra fase de un loop.
@@ -73,6 +79,34 @@ export const KIA_POSES = {
   SEÑALA: { lx: -1, ht: -18, hx: -14, el: -4, er: 6, mo: 0.2 },
   APRIETA: { pr: 0.5, pw: 50, ly: 0.6, lx: 0.5, ht: 6, mo: 0.2 },
   CONTENTA: { mo: 0.45, tg: 0.9, eo: 0.85, el: 6, er: 6, sq: 1.02 },
+  // ── banco de historias (HISTORIAS_KIA.md) ──
+  // frente
+  LAME_A: { pr: 1, lk: 1, hy: 18, ht: 6, mo: 0.3, tg: 1, eo: 0.3, el: 12, er: 12 },
+  LAME_B: { pr: 1, lk: 1, hy: 10, ht: 2, mo: 0.15, tg: 0.4, eo: 0.5, el: 10, er: 10 },
+  ESCONDIDA: { sq: 0.86, hy: 46, el: 50, er: 50, eo: 1, ly: -0.8, bl: 0.6, ba: 0.6 },
+  ESCONDIDA_B: { sq: 0.86, hy: 46, el: 50, er: 50, eo: 1, ly: -0.5, lx: -0.9, bl: 0.6, ba: 0.6 },
+  TRISTE: { el: 54, er: 54, ly: 0.55, ht: 8, hy: 12, mo: 0, bl: 0.4, eo: 1 },
+  DIGNA: { eo: 0.42, ly: -0.5, lx: 0.6, hy: -14, ht: -6, el: -6, er: -6, bl: 0.5 },
+  MOJADA: { el: 60, er: 60, eo: 0.75, ly: 0.3, bl: 0.3, sq: 0.96, mj: 1, ht: 4 },
+  SACUDE_A: { rot: -7, ht: -20, hx: -12, el: 52, er: -26, eo: 0.15, mo: 0.25 },
+  SACUDE_B: { rot: 7, ht: 20, hx: 12, el: -26, er: 52, eo: 0.15, mo: 0.25 },
+  ESTORNUDA: { eo: 0, sq: 0.9, hy: 20, mo: 0.6, br: 0.6, el: -10, er: -10 },
+  // perfil
+  SALTA: { v: 1, l1: 70, l2: 58, l3: -70, l4: -58, bt: -12, ha: -10, el: 34, tw: 30, mo: 0.3 },
+  CUELGA: { v: 1, rot: -38, l1: 150, l2: 138, l3: -30, l4: -46, ha: 24, el: 30, mo: 0.45, tw: -20 },
+  CUELGA_B: { v: 1, rot: -38, l1: 150, l2: 138, l3: -60, l4: -14, ha: 24, el: 30, mo: 0.45, tw: 10 },
+  RENGA_A: { v: 1, l1: 62, l2: -14, l3: -20, l4: 16, ha: 6, tw: 10, el: 14 },
+  RENGA_B: { v: 1, l1: 56, l2: 20, l3: 16, l4: -18, ha: 0, jy: -10, tw: -6, el: 14 },
+  TIRA: { v: 1, bt: -10, l1: 44, l2: 36, l3: 34, l4: 26, ha: 22, el: 36, eo: 0.85, br: 0.7, tw: -24, jy: 8 },
+  OLFATEA: { v: 1, ha: 44, bt: 8, l1: 8, l2: 2, l3: -6, l4: -2, tw: 34, el: 8 },
+  OLFATEA_B: { v: 1, ha: 38, bt: 8, l1: 14, l2: -4, l3: -2, l4: 4, tw: 10, el: 8 },
+  NADA_A: { v: 1, bt: -14, ha: -16, l1: 74, l2: 18, l3: -44, l4: -8, el: 26, tw: 0, mo: 0.2 },
+  NADA_B: { v: 1, bt: -14, ha: -12, l1: 16, l2: 74, l3: -8, l4: -44, el: 26, tw: 0, mo: 0.2 },
+  VENTANILLA: { v: 1, bt: -58, l1: 22, l2: 16, l3: -58, l4: -52, ha: 44, jy: -36, el: 24, tw: 10, mo: 0.35, tg: 0.6 },
+  CAVA_A: { v: 1, ha: 30, bt: 12, l1: -44, l2: 34, l3: -10, l4: -4, tw: 34, el: 12 },
+  CAVA_B: { v: 1, ha: 30, bt: 12, l1: 34, l2: -44, l3: -4, l4: -10, tw: 10, el: 12 },
+  DIGNA_A: { v: 1, l1: 24, l2: -20, l3: -22, l4: 20, ha: -16, eo: 0.42, el: -8, tw: 26 },
+  DIGNA_B: { v: 1, l1: -20, l2: 24, l3: 20, l4: -22, jy: -6, ha: -12, eo: 0.42, el: -8, tw: -10 },
 };
 
 // Puntos de referencia por vista (rig): dónde salen los Zzz, los globos, la correa. Copia en kiaRig (ANCH).
@@ -241,26 +275,80 @@ export function kiaRig(parent, COL) {
     return { x: x2, y: y2 };
   }
 
+  // ── Accesorios (opacidad por clave: vd cl sv ar mj tu co an) ──
+  const SAND = "#E9D2A0", SAND2 = "#C9A267", VEST = "#F57C22", BLUE = "#2E7DD1", GOLD = "#F2B93B", WATER = "#8FD0F2";
+  const dots = (p, pts, r) => { const dg = g(p); pts.forEach(([x, y], i) => el("circle", { cx: x, cy: y, r: r * (i % 3 === 0 ? 1.3 : 1), fill: i % 2 ? SAND2 : SAND, stroke: COL.line, "stroke-width": 1.5 }, dg)); return dg; };
+  const drops = (p, pts) => { const dg = g(p); pts.forEach(([x, y]) => el("path", { d: `M ${x} ${y - 16} C ${x + 7} ${y - 4} ${x + 10} ${y + 2} ${x + 10} ${y + 6} C ${x + 10} ${y + 14} ${x - 10} ${y + 14} ${x - 10} ${y + 6} C ${x - 10} ${y + 2} ${x - 7} ${y - 4} ${x} ${y - 16} Z`, fill: WATER, stroke: COL.line, "stroke-width": 3 }, dg)); return dg; };
+  const bandage = (p) => { const bg = g(p); el("rect", { x: -30, y: -15, width: 60, height: 30, rx: 12, fill: "#FFFFFF", stroke: COL.line, "stroke-width": 4.5 }, bg); el("path", { d: "M -14 -13 L -14 13 M 4 -13 L 4 13", stroke: "#D6D2CA", "stroke-width": 4 }, bg); return bg; };
+  const op = (n, v) => { const o = Math.max(0, Math.min(1, v || 0)); n.setAttribute("opacity", f2(o)); n.setAttribute("display", o > 0.01 ? "inline" : "none"); };
+
   // ── Vista 0: frente sentada ──
   const V0 = g(root);
   const f0legL = leg(V0, COL.fur, 32), f0legR = leg(V0, COL.fur, 32);
   const f0body = g(V0);
   el("path", { d: "M -112 -78 C -116 -150 -66 -176 0 -176 C 66 -176 116 -150 112 -78 C 110 -20 64 -2 0 -2 C -64 -2 -110 -20 -112 -78 Z", fill: COL.fur, stroke: COL.line, "stroke-width": LW, "stroke-linejoin": "round" }, f0body);
   el("ellipse", { cx: 0, cy: -72, rx: 62, ry: 56, fill: COL.belly }, f0body);
+  const f0vest = g(f0body);
+  el("path", { d: "M -108 -118 C -104 -160 -60 -174 0 -174 C 60 -174 104 -160 108 -118 L 106 -50 C 70 -26 -70 -26 -106 -50 Z", fill: VEST, stroke: COL.line, "stroke-width": LW, "stroke-linejoin": "round" }, f0vest);
+  el("path", { d: "M -106 -98 Q 0 -86 106 -98 M -106 -68 Q 0 -56 106 -68", fill: "none", stroke: "#FFFFFF", "stroke-width": 10 }, f0vest);
+  el("path", { d: "M 0 -172 L 0 -34", stroke: "#B8571A", "stroke-width": 6 }, f0vest);
+  el("rect", { x: -16, y: -92, width: 32, height: 22, rx: 5, fill: "#3B3F4A", stroke: COL.line, "stroke-width": 3 }, f0vest);
+  const f0sand = dots(f0body, [[-80, -120], [-40, -60], [30, -100], [70, -50], [-60, -30], [88, -128], [0, -150], [52, -152], [-95, -82], [14, -30], [-24, -112], [96, -84]], 6);
+  const f0wet = drops(f0body, [[-104, -96], [100, -112], [-76, -36], [84, -34], [10, -12]]);
+  const f0collar = g(V0);
+  el("path", { d: "M -82 -150 Q 0 -108 82 -150", fill: "none", stroke: COL.line, "stroke-width": 28, "stroke-linecap": "round" }, f0collar);
+  el("path", { d: "M -82 -150 Q 0 -108 82 -150", fill: "none", stroke: BLUE, "stroke-width": 16, "stroke-linecap": "round" }, f0collar);
+  el("circle", { cx: 0, cy: -116, r: 13, fill: GOLD, stroke: COL.line, "stroke-width": 4 }, f0collar);
   const f0headG = g(V0);
   const f0head = frontHead(f0headG);
+  // accesorios de la cabeza (coordenadas de la cabeza: centro en el origen)
+  const f0hsand = dots(f0headG, [[-60, -70], [40, -78], [-86, 20], [88, 10], [10, -88], [-30, 84]], 5);
+  const f0hwet = drops(f0headG, [[-96, -40], [98, -20], [0, -100]]);
+  const f0tur = g(f0headG);
+  el("path", { d: "M -100 -36 C -108 -118 -54 -132 0 -132 C 54 -132 108 -118 100 -36 C 60 -60 -60 -60 -100 -36 Z", fill: "#F7F1E3", stroke: COL.line, "stroke-width": LW, "stroke-linejoin": "round" }, f0tur);
+  el("path", { d: "M -84 -64 Q -20 -110 60 -112 M -60 -46 Q 10 -84 88 -76", fill: "none", stroke: "#D9CDB4", "stroke-width": 6, "stroke-linecap": "round" }, f0tur);
+  el("path", { d: "M -16 -128 C -34 -170 24 -176 14 -128 Z", fill: "#F7F1E3", stroke: COL.line, "stroke-width": 5, "stroke-linejoin": "round" }, f0tur);
+  const f0crown = g(f0headG);
+  el("path", { d: "M -42 -92 L -50 -150 L -22 -122 L 0 -160 L 22 -122 L 50 -150 L 42 -92 Z", fill: GOLD, stroke: COL.line, "stroke-width": 5, "stroke-linejoin": "round" }, f0crown);
+  el("circle", { cx: 0, cy: -110, r: 8, fill: "#E2574C", stroke: COL.line, "stroke-width": 3 }, f0crown);
+  const f0glass = g(f0headG);
+  el("path", { d: "M -12 -10 Q 0 -18 12 -10", fill: "none", stroke: COL.line, "stroke-width": 7 }, f0glass);
+  for (const s of [-1, 1]) {
+    el("rect", { x: 46 * s - 36, y: -30, width: 72, height: 46, rx: 18, fill: "#1E1E28", stroke: COL.line, "stroke-width": 5 }, f0glass);
+    el("path", { d: `M ${46 * s - 22} -18 L ${46 * s - 4} -24`, stroke: "#FFFFFF", "stroke-width": 5, "stroke-linecap": "round", opacity: 0.7 }, f0glass);
+  }
   const pawL = el("ellipse", { rx: 27, ry: 13, fill: COL.belly, stroke: COL.line, "stroke-width": 4.5 }, V0);
+  const f0band = bandage(V0);
   const pawR = el("ellipse", { rx: 27, ry: 13, fill: COL.belly, stroke: COL.line, "stroke-width": 4.5 }, V0);
+  const f0arm = leg(V0, COL.fur, 34); // pata que lame: por encima del pecho
 
   // ── Vista 1: perfil parada ──
   const V1 = g(root);
   const s1legs = [leg(V1, COL.furFar, 40), leg(V1, COL.furFar, 40), leg(V1, COL.fur, 44), leg(V1, COL.fur, 44)]; // l2 l4 (lejanas) l1 l3
+  const s1band = bandage(V1);
   const s1tail = el("path", { d: "M -104 -132 C -132 -150 -150 -128 -134 -114 C -126 -108 -114 -114 -106 -118 Z", fill: COL.fur, stroke: COL.line, "stroke-width": LW, "stroke-linejoin": "round" }, V1);
   const s1body = g(V1);
   el("path", { d: "M -116 -114 C -116 -162 -60 -180 6 -178 C 72 -176 118 -154 120 -112 C 122 -72 92 -54 38 -55 C -12 -56 -52 -56 -86 -62 C -108 -68 -116 -90 -116 -114 Z", fill: COL.fur, stroke: COL.line, "stroke-width": LW, "stroke-linejoin": "round" }, s1body);
   el("ellipse", { cx: 74, cy: -88, rx: 36, ry: 28, fill: COL.belly }, s1body);
+  const s1vest = g(s1body);
+  el("path", { d: "M -10 -178 C -10 -206 30 -206 30 -178", fill: "none", stroke: "#3B3F4A", "stroke-width": 10, "stroke-linecap": "round" }, s1vest);
+  el("path", { d: "M -72 -168 C -20 -182 50 -180 88 -164 C 104 -130 104 -90 90 -60 C 40 -54 -20 -54 -68 -60 C -82 -100 -84 -140 -72 -168 Z", fill: VEST, stroke: COL.line, "stroke-width": LW, "stroke-linejoin": "round" }, s1vest);
+  el("path", { d: "M -38 -174 L -42 -58 M 46 -176 L 52 -58", fill: "none", stroke: "#FFFFFF", "stroke-width": 10 }, s1vest);
+  const s1sand = dots(s1body, [[-90, -120], [-50, -150], [-10, -100], [30, -160], [60, -120], [-70, -80], [10, -70], [96, -100], [-30, -130]], 6);
+  const s1wet = drops(s1body, [[-100, -100], [-40, -70], [40, -168], [100, -80]]);
+  const s1collar = g(V1);
+  el("path", { d: "M 92 -182 C 112 -162 114 -134 100 -112", fill: "none", stroke: COL.line, "stroke-width": 28, "stroke-linecap": "round" }, s1collar);
+  el("path", { d: "M 92 -182 C 112 -162 114 -134 100 -112", fill: "none", stroke: BLUE, "stroke-width": 16, "stroke-linecap": "round" }, s1collar);
+  el("circle", { cx: 114, cy: -112, r: 11, fill: GOLD, stroke: COL.line, "stroke-width": 4 }, s1collar);
   const s1headG = g(V1);
   const s1head = sideHead(s1headG);
+  const s1hsand = dots(s1headG, [[-40, -40], [10, -66], [-56, 20], [20, 50]], 5);
+  const s1crown = g(s1headG);
+  el("path", { d: "M -50 -74 L -56 -120 L -32 -98 L -12 -128 L 8 -98 L 30 -120 L 26 -74 Z", fill: GOLD, stroke: COL.line, "stroke-width": 5, "stroke-linejoin": "round" }, s1crown);
+  const s1glass = g(s1headG);
+  el("path", { d: "M 14 -16 L -66 -22", stroke: COL.line, "stroke-width": 7, "stroke-linecap": "round" }, s1glass);
+  el("rect", { x: 10, y: -36, width: 64, height: 44, rx: 17, fill: "#1E1E28", stroke: COL.line, "stroke-width": 5 }, s1glass);
+  el("path", { d: "M 24 -24 L 42 -30", stroke: "#FFFFFF", "stroke-width": 5, "stroke-linecap": "round", opacity: 0.7 }, s1glass);
 
   // ── Vista 2: panza arriba ──
   const V2 = g(root);
@@ -270,6 +358,8 @@ export function kiaRig(parent, COL) {
   el("path", { d: "M -138 -56 C -138 -104 -70 -122 0 -122 C 70 -122 140 -104 140 -58 C 140 -14 80 0 0 0 C -80 0 -138 -14 -138 -56 Z", fill: COL.fur, stroke: COL.line, "stroke-width": LW, "stroke-linejoin": "round" }, b2body);
   el("ellipse", { cx: -4, cy: -80, rx: 98, ry: 34, fill: COL.belly }, b2body);
   el("circle", { cx: -4, cy: -84, r: 4, fill: COL.wrinkle }, b2body); // ombligo
+  const b2sand = dots(b2body, [[-100, -60], [-60, -100], [-20, -40], [40, -96], [80, -50], [110, -80], [-120, -30], [20, -110]], 6);
+  const b2wet = drops(b2body, [[-110, -70], [0, -112], [100, -60]]);
   const b2headG = g(V2);
   const b2head = frontHead(b2headG);
 
@@ -343,30 +433,50 @@ export function kiaRig(parent, COL) {
           px = sh.x + dx * Math.cos(w * raise) - dy * Math.sin(w * raise);
           py = sh.y + dx * Math.sin(w * raise) + dy * Math.cos(w * raise);
         }
+        if (s === 1 && st.lk > 0) { // lamer: la pata derecha va adelante de la boca
+          const lx2 = 16 + st.hx * 0.6, ly2 = -126 + st.hy;
+          px += (lx2 - px) * st.lk; py += (ly2 - py) * st.lk;
+        }
         node.setAttribute("cx", f2(px)); node.setAttribute("cy", f2(py));
         node.setAttribute("transform", `rotate(${f2(raise * 70 * s)} ${f2(px)} ${f2(py)})`);
-        const vis = raise > 0.04 ? "inline" : "none";
+        if (s === -1) f0band.setAttribute("transform", `translate(${f2(px)},${f2(py - 4)}) rotate(${f2(raise * 70 * s)})`);
+        const lick = s === 1 && st.lk > 0.04;
+        const vis = raise > 0.04 && !lick ? "inline" : "none";
         for (const n of [legN.o, legN.f]) {
           n.setAttribute("display", vis);
           n.setAttribute("x1", f2(sh.x)); n.setAttribute("y1", f2(sh.y)); n.setAttribute("x2", f2(px)); n.setAttribute("y2", f2(py));
         }
         legN.pad.setAttribute("display", "none");
+        if (s === 1) {
+          node.setAttribute("display", lick ? "none" : "inline");
+          for (const n of [f0arm.o, f0arm.f, f0arm.pad]) n.setAttribute("display", lick ? "inline" : "none");
+          if (lick) {
+            for (const n of [f0arm.o, f0arm.f]) { n.setAttribute("x1", f2(sh.x + 10)); n.setAttribute("y1", f2(sh.y + 30)); n.setAttribute("x2", f2(px)); n.setAttribute("y2", f2(py)); }
+            f0arm.pad.setAttribute("cx", f2(px)); f0arm.pad.setAttribute("cy", f2(py - 6));
+            f0arm.pad.setAttribute("transform", `rotate(-18 ${f2(px)} ${f2(py - 6)})`);
+          }
+        }
       };
       paw(-1, st.pl, pawL, f0legL);
       paw(1, st.pr, pawR, f0legR);
       f0headG.setAttribute("transform", `translate(${f2(st.hx)},${f2(st.hy - 3 * b - 20 * st.ch)}) rotate(${f2(st.ht)} 0 -150) translate(0,-236)`);
       setFrontFace(f0head, st, eo, st.el + L.twL, st.er + L.twR);
+      op(f0vest, st.sv); op(f0sand, st.ar); op(f0hsand, st.ar); op(f0wet, st.mj); op(f0hwet, st.mj);
+      op(f0collar, st.cl); op(f0tur, st.tu); op(f0crown, st.co); op(f0glass, st.an); op(f0band, st.vd);
     } else if (v === 1) {
       const by = -1.5 * b;
       V1.setAttribute("transform", `rotate(${f2(st.bt)} 0 -100)`);
       s1body.setAttribute("transform", `translate(0,${f2(by)}) scale(1,${f2(1 + 0.015 * b)})`);
       setLeg(s1legs[0], 84, -84, st.l2, 64);
       setLeg(s1legs[1], -58, -84, st.l4, 64);
-      setLeg(s1legs[2], 68, -80, st.l1, 64);
+      const e1 = setLeg(s1legs[2], 68, -80, st.l1, 64);
       setLeg(s1legs[3], -74, -80, st.l3, 64);
+      s1band.setAttribute("transform", `translate(${f2(68 + (e1.x - 68) * 0.7)},${f2(-80 + (e1.y + 80) * 0.7)}) rotate(${f2(-st.l1)})`);
       s1tail.setAttribute("transform", `rotate(${f2(st.tw)} -108 -124)`);
       s1headG.setAttribute("transform", `translate(0,${f2(by * 1.5)}) rotate(${f2(st.ha)} 96 -160) translate(132,-205) scale(1.08)`);
       setSideFace(s1head, st, eo, st.el + L.twL);
+      op(s1vest, st.sv); op(s1sand, st.ar); op(s1hsand, st.ar); op(s1wet, st.mj); op(s1collar, st.cl);
+      op(s1crown, st.co); op(s1glass, st.an); op(s1band, st.vd);
     } else if (v === 2) {
       b2body.setAttribute("transform", `translate(0,${f2(-1 * b)}) scale(1,${f2(1 + 0.03 * b)})`);
       setLeg(b2legs[0], 96, -92, st.l2, 80, true);
@@ -376,6 +486,7 @@ export function kiaRig(parent, COL) {
       b2tail.setAttribute("transform", `rotate(${f2(st.tw)} -130 -40)`);
       b2headG.setAttribute("transform", `translate(176,-58) rotate(${f2(st.ha)}) scale(0.82)`);
       setFrontFace(b2head, st, eo, st.el + L.twL, st.er + L.twR);
+      op(b2sand, st.ar); op(b2wet, st.mj);
     } else {
       c3body.setAttribute("transform", `translate(0,${f2(-1.5 * b)}) scale(1,${f2(1 + 0.03 * b)})`);
       c3tail.setAttribute("transform", `rotate(${f2(st.tw)} -126 -40)`);

@@ -1,0 +1,82 @@
+{
+  "slug": "me-mandaron-reposo",
+  "titulo": "Me mandaron reposo (mi deporte favorito)",
+  "tipo": "animado",
+  "formatos": ["9x16"],
+  "musica": "ukelele.wav",
+  "comida": false,
+  "revisado": false,
+  "notas": "HISTORIAS_KIA.md · A4 (DERIVADA; a confirmar si le indicaron reposo). Después de la pata le indican reposo y Kia no puede creer su suerte: es lo que hace todos los días. Tres 'Dormir' cada vez más ridículos. Aviso 🩺.",
+  "frames": [
+    { "id": "01", "kind": "hook", "min": 3.8,
+      "titulo": { "texto": "REPOSO", "bajada": "receta de la veterinaria", "linea": "Mi deporte favorito" },
+      "kia": { "pose": { "base": "SENTADA", "vd": 1, "pl": 0.4 }, "entra": "salto",
+        "moves": [{ "set": { "el": 40, "er": 40, "ly": 0.4 }, "at": 2.6, "dur": 0.3 }] },
+      "efectos": [{ "tipo": "sudor", "cue": "terrible" }, { "tipo": "exclamacion", "cue": "reposo" }],
+      "sfx": [{ "id": "boing", "at": 0.75 }],
+      "vo": "Después de mi accidente con el sillón, me recetaron algo terrible: reposo." },
+
+    { "id": "02", "kind": "escena", "min": 3.2,
+      "cartel": { "texto": "REPOSO = DORMIR", "chico": true, "cue": "dormir" },
+      "kia": { "pose": { "base": "CONFUNDIDA", "vd": 1 }, "x": 0, "sc": 0.95,
+        "moves": [{ "to": "CONTENTA", "at": 1.6, "dur": 0.3, "set": { "vd": 1 } }] },
+      "efectos": [{ "tipo": "pregunta", "at": 0.5, "out": 1.5 }, { "tipo": "estrellas", "cue": "dormir" }],
+      "vo": "Reposo. O sea: quedarme quieta y dormir mucho." },
+
+    { "id": "03", "kind": "escena", "min": 3.0,
+      "cartel": { "texto": "¿ESPERÁ…?", "chico": true, "at": 0.3 },
+      "kia": { "pose": { "base": "SENTADA", "vd": 1 }, "x": 0, "sc": 1.0,
+        "moves": [{ "set": { "ht": 16, "el": 30, "er": -4, "lx": 0, "ly": 0, "mo": 0.2 }, "at": 0.8, "dur": 0.3 }] },
+      "efectos": [{ "tipo": "pregunta", "cue": "todos" }],
+      "vo": "Esperá… ¿eso no es lo que hago todos los días?" },
+
+    { "id": "04", "kind": "dormir", "numero": 1, "min": 1.9,
+      "kia": { "pose": "DORMIDA", "x": -20 },
+      "vo": "Dormir." },
+
+    { "id": "05", "kind": "dormir", "numero": 2, "min": 1.9,
+      "kia": { "pose": "DORMIDA_PANZA_ARRIBA", "x": -40 },
+      "vo": "Dormir." },
+
+    { "id": "06", "kind": "escena", "min": 4.4,
+      "cartel": { "texto": "CAMA DE LUJO", "chico": true, "at": 0.3 },
+      "kia": { "pose": "DORMIDA_SENTADA", "x": -40, "y": -40, "sc": 0.85, "sombra": false },
+      "props": [{ "tipo": "ropa", "pos": [-60, 0], "size": 480, "cue": "mantas" },
+                { "tipo": "almohadon", "pos": [-40, 0], "size": 420, "cue": "almohadón" },
+                { "tipo": "pelota", "pos": [150, -45], "size": 90, "cue": "pelota" },
+                { "tipo": "humano", "quien": "hermano", "pos": [260, 0], "fx": -1 }],
+      "efectos": [{ "tipo": "zzz", "at": 0.6, "alto": 110, "dy": 40 }],
+      "vo": "Mi hermano me armó una cama con mantas, almohadón y la pelota azul de compañía." },
+
+    { "id": "07", "kind": "dormir", "numero": 3, "min": 2.4,
+      "kia": { "pose": { "base": "DORMIDA_PANZA_ARRIBA", "l1": 6, "l2": 34 }, "x": -40 },
+      "props": [{ "tipo": "venda", "pos": [46, -162], "size": 70, "rot": 4 }],
+      "vo": "Dormir, con la pata en alto." },
+
+    { "id": "08", "kind": "escena", "min": 3.6,
+      "cartel": { "texto": "MEJOR PACIENTE", "chico": true, "at": 0.3 },
+      "kia": { "pose": { "base": "CONTENTA", "vd": 1 }, "x": 0, "sc": 0.95 },
+      "props": [{ "tipo": "corona", "pos": [0, -600], "size": 190, "cue": "mejor", "loop": "late" }],
+      "efectos": [{ "tipo": "corazones", "cue": "paciente" }],
+      "vo": "Mañana me dan el alta. Una lástima: era la mejor paciente del mundo." },
+
+    { "id": "09", "kind": "cierre",
+      "vo": "¡Suscribite, que yo sigo en reposo!" }
+  ],
+
+  "miniatura": {
+    "escena": "05",
+    "numero": null,
+    "cartel": { "texto": "REPOSO", "at": 0.1 },
+    "kia": { "pose": { "base": "DORMIDA_PANZA_ARRIBA", "l1": 6, "l2": 34 }, "x": -40, "sc": 1.15 },
+    "props": [{ "tipo": "venda", "pos": [46, -200], "size": 80, "rot": 4 }]
+  },
+
+  "youtube": {
+    "9x16": {
+      "titulo": "Me mandaron reposo: mi deporte favorito 😴 #Shorts",
+      "descripcion": "🐶 Después de mi accidente con el sillón me recetaron algo terrible: reposo.\n\nReposo. O sea: quedarme quieta y dormir mucho. Esperá… ¿eso no es lo que hago todos los días? Mi hermano me armó una cama de lujo con mantas, almohadón y la pelota azul de compañía 💙\n\n🐾 Plan de recuperación: dormir · dormir · dormir con la pata en alto.\n\n🩺 Esto es humor, no un consejo veterinario: ante cualquier duda con tu perro, consultá a tu veterinario.\n\n{{CIERRE}}\n\n#Kia #BulldogFrances #Frenchie #Shorts #Perros",
+      "tags": ["kia", "bulldog francés", "french bulldog", "frenchie", "perro gracioso", "perros graciosos", "mascotas", "perra que se cree humana", "videos de perros", "animación de perro", "perro durmiendo", "shorts de perros"]
+    }
+  }
+}

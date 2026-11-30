@@ -1,0 +1,85 @@
+{
+  "slug": "el-dia-despues-de-la-vacuna",
+  "titulo": "El día después de la vacuna",
+  "tipo": "animado",
+  "formatos": ["9x16"],
+  "musica": "ukelele.wav",
+  "comida": false,
+  "revisado": false,
+  "notas": "HISTORIAS_KIA.md · B3 (DERIVADA; a confirmar el rayito de sol y el hermano preocupado). 'Hoy, tranquila', y Kia se lo toma muy en serio: tres 'Dormir', servicio cinco estrellas y un hermano que pregunta cada cinco minutos. Aviso 🩺.",
+  "frames": [
+    { "id": "01", "kind": "hook", "min": 4.2,
+      "titulo": { "texto": "TRANQUI", "bajada": "el día después de la vacuna", "linea": "Me lo tomé muy en serio" },
+      "kia": { "pose": "SENTADA", "entra": "salto",
+        "moves": [{ "set": { "mo": 0.9, "eo": 0.2 }, "at": 2.6, "dur": 0.3 }, { "to": "DORMIDA_SENTADA", "at": 3.4, "dur": 0.6 }] },
+      "efectos": [{ "tipo": "zzz", "at": 3.8 }],
+      "sfx": [{ "id": "boing", "at": 0.75 }, { "id": "bostezo", "at": 2.6 }],
+      "vo": "Después de la vacuna me dijeron: hoy, tranquila. Y yo me lo tomé muy en serio." },
+
+    { "id": "02", "kind": "dormir", "numero": 1, "min": 1.9,
+      "kia": { "pose": "DORMIDA", "x": -20 },
+      "vo": "Dormir." },
+
+    { "id": "03", "kind": "escena", "min": 4.0,
+      "cartel": { "texto": "SERVICIO 5 ESTRELLAS", "chico": true, "cue": "servicio" },
+      "kia": { "pose": "DORMIDA_SENTADA", "x": 0, "y": -40, "sc": 0.85, "sombra": false },
+      "props": [{ "tipo": "sol", "pos": [20, 66], "size": 520 },
+                { "tipo": "almohadon", "pos": [0, 0], "size": 430, "z": "atras" },
+                { "tipo": "estrella", "pos": [-240, -560], "size": 90, "cue": "cinco" },
+                { "tipo": "estrella", "pos": [-120, -590], "size": 90, "at": 2.55 },
+                { "tipo": "estrella", "pos": [0, -600], "size": 90, "at": 2.7 },
+                { "tipo": "estrella", "pos": [120, -590], "size": 90, "at": 2.85 },
+                { "tipo": "estrella", "pos": [240, -560], "size": 90, "at": 3.0 }],
+      "efectos": [{ "tipo": "zzz", "at": 0.5, "alto": 110, "dy": 40 }],
+      "vo": "Me pusieron el almohadón en el rayito de sol. Servicio cinco estrellas." },
+
+    { "id": "04", "kind": "dormir", "numero": 2, "min": 1.9,
+      "kia": { "pose": "DORMIDA_SPLOOT", "x": -10 },
+      "props": [{ "tipo": "sol", "pos": [20, 66], "size": 520 }],
+      "vo": "Dormir." },
+
+    { "id": "05", "kind": "escena", "min": 4.6,
+      "cartel": { "texto": "CONTROL CADA 5 MINUTOS", "chico": true, "at": 0.3 },
+      "kia": { "pose": "DORMIDA_SENTADA", "x": -110, "sc": 0.9,
+        "moves": [{ "set": { "eo": 0.55, "bk": 0 }, "at": 3.45, "dur": 0.2 }, { "set": { "eo": 0 }, "at": 4.3, "dur": 0.3 }] },
+      "props": [{ "tipo": "humano", "quien": "hermano", "pos": [230, 0], "fx": -1 }],
+      "globos": [{ "texto": "¿ESTÁS BIEN?", "cue": "estás", "pos": [10, -650], "tam": 54, "out": 3.3 }],
+      "vo": "Mi hermano preguntaba cada cinco minutos: ¿estás bien, Kia? Sí. Estoy durmiendo." },
+
+    { "id": "06", "kind": "dormir", "numero": 3, "min": 2.6,
+      "kia": { "pose": "DORMIDA_PLOP", "x": 0 },
+      "sfx": [{ "id": "ronquido", "at": 1.3 }],
+      "vo": "Dormir… con ronquido de campeona." },
+
+    { "id": "07", "kind": "escena", "min": 3.6,
+      "cartel": { "texto": "AL OTRO DÍA", "chico": true, "at": 0.3 },
+      "kia": { "pose": "CORRE_A", "x": -340, "sc": 0.8,
+        "moves": [{ "loop": ["CORRE_B", "CORRE_A"], "step": 0.16, "at": 0, "until": 2.2 },
+                  { "set": { "x": 0 }, "at": 0, "dur": 2.2, "ease": "power1.out" },
+                  { "to": "PELOTA", "at": 2.25, "dur": 0.15 }] },
+      "props": [{ "tipo": "pelota", "pos": [160, -45], "size": 100, "at": 0.4, "entra": "cae", "loop": "rebota" }],
+      "efectos": [{ "tipo": "velocidad", "at": 0.15, "out": 2.2 }],
+      "sfx": [{ "id": "whoosh", "at": 0.1 }],
+      "vo": "Al otro día, como nueva. Y con ganas de pelota." },
+
+    { "id": "08", "kind": "cierre",
+      "vo": "Si tu perro está raro después de una vacuna, consultá al veterinario. ¡Suscribite!" }
+  ],
+
+  "miniatura": {
+    "escena": "06",
+    "numero": null,
+    "cartel": { "texto": "TRANQUI", "at": 0.1 },
+    "kia": { "pose": "DORMIDA_PLOP", "x": 0, "sc": 1.15 },
+    "props": [{ "tipo": "estrella", "pos": [-200, -560], "size": 100 }, { "tipo": "estrella", "pos": [-100, -590], "size": 100 },
+              { "tipo": "estrella", "pos": [0, -600], "size": 100 }, { "tipo": "estrella", "pos": [100, -590], "size": 100 }, { "tipo": "estrella", "pos": [200, -560], "size": 100 }]
+  },
+
+  "youtube": {
+    "9x16": {
+      "titulo": "El día después de la vacuna 😴 (me lo tomé en serio) #Shorts",
+      "descripcion": "🐶 Después de la vacuna me dijeron: hoy, tranquila. Y yo me lo tomé muy en serio.\n\nDormí. Me pusieron el almohadón en el rayito de sol (servicio cinco estrellas). Dormí. Mi hermano me preguntaba cada cinco minutos si estaba bien: sí, hermano, estoy durmiendo. Y dormí con ronquido de campeona. Al otro día, como nueva 💙\n\n🐾 Plan post-vacuna: dormir · dormir · dormir · pelota.\n\n🩺 Esto es humor, no un consejo veterinario: si tu perro está raro después de una vacuna, consultá a tu veterinario.\n\n{{CIERRE}}\n\n#Kia #BulldogFrances #Frenchie #Shorts #Perros",
+      "tags": ["kia", "bulldog francés", "french bulldog", "frenchie", "perro gracioso", "perros graciosos", "mascotas", "perra que se cree humana", "videos de perros", "animación de perro", "vacuna perro", "perro durmiendo"]
+    }
+  }
+}

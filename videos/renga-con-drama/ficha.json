@@ -1,0 +1,537 @@
+{
+  "slug": "renga-con-drama",
+  "titulo": "Renga, pero con drama",
+  "tipo": "animado",
+  "formatos": [
+    "9x16"
+  ],
+  "musica": "ukelele.wav",
+  "comida": false,
+  "revisado": false,
+  "notas": "HISTORIAS_KIA.md · A2 (DERIVADA: lo de seguir rengueando para tener mimos es inventado). Kia descubre que rengueando le dan mimos, sigue rengueando ya curada y la descubren cuando sale corriendo detrás de la pelota. Aviso 🩺.",
+  "frames": [
+    {
+      "id": "01",
+      "kind": "hook",
+      "min": 3.4,
+      "titulo": {
+        "texto": "MIMOS",
+        "bajada": "un descubrimiento",
+        "linea": "Renga, pero con drama"
+      },
+      "kia": {
+        "pose": {
+          "base": "SENTADA",
+          "vd": 1,
+          "pl": 0.4
+        },
+        "entra": "salto",
+        "moves": [
+          {
+            "to": "CONTENTA",
+            "at": 2,
+            "dur": 0.3,
+            "set": {
+              "vd": 1,
+              "pl": 0.4
+            }
+          }
+        ]
+      },
+      "efectos": [
+        {
+          "tipo": "estrellas",
+          "at": 2.1
+        }
+      ],
+      "sfx": [
+        {
+          "id": "boing",
+          "at": 0.75
+        }
+      ],
+      "vo": "Descubrí algo increíble: si rengueás, te dan mimos."
+    },
+    {
+      "id": "02",
+      "kind": "escena",
+      "min": 4.4,
+      "cartel": {
+        "texto": "TODOS ME QUIEREN",
+        "chico": true,
+        "cue": "querían"
+      },
+      "kia": {
+        "pose": {
+          "base": "RENGA_A",
+          "vd": 1
+        },
+        "x": -340,
+        "sc": 0.8,
+        "moves": [
+          {
+            "loop": [
+              {
+                "base": "RENGA_B",
+                "vd": 1
+              },
+              {
+                "base": "RENGA_A",
+                "vd": 1
+              }
+            ],
+            "step": 0.32,
+            "at": 0,
+            "until": 2.4
+          },
+          {
+            "set": {
+              "x": -90
+            },
+            "at": 0,
+            "dur": 2.4,
+            "ease": "power1.out"
+          },
+          {
+            "cut": "SENTADA",
+            "at": 2.5,
+            "set": {
+              "vd": 1,
+              "pl": 0.4,
+              "el": 36,
+              "er": 36,
+              "ly": -0.4
+            }
+          }
+        ]
+      },
+      "props": [
+        {
+          "tipo": "humano",
+          "quien": "mama",
+          "pos": [
+            180,
+            0
+          ],
+          "fx": -1
+        }
+      ],
+      "efectos": [
+        {
+          "tipo": "corazones",
+          "cue": "querían"
+        }
+      ],
+      "vo": "Me doblé un poquito la pata saltando al sillón. Y de repente, todos me querían."
+    },
+    {
+      "id": "03",
+      "kind": "escena",
+      "min": 4.4,
+      "cartel": {
+        "texto": "SERVICIO COMPLETO",
+        "chico": true,
+        "at": 0.3
+      },
+      "kia": {
+        "pose": {
+          "base": "CONTENTA",
+          "vd": 1
+        },
+        "x": 40,
+        "sc": 0.85,
+        "moves": [
+          {
+            "set": {
+              "y": -36
+            },
+            "at": 3,
+            "dur": 0.25,
+            "ease": "back.out(2)"
+          }
+        ]
+      },
+      "props": [
+        {
+          "tipo": "corazon",
+          "pos": [
+            -190,
+            -520
+          ],
+          "size": 110,
+          "cue": "mamá",
+          "loop": "late"
+        },
+        {
+          "tipo": "corazon",
+          "pos": [
+            190,
+            -560
+          ],
+          "size": 110,
+          "cue": "papá",
+          "loop": "late"
+        },
+        {
+          "tipo": "almohadon",
+          "pos": [
+            40,
+            0
+          ],
+          "size": 440,
+          "cue": "almohadón",
+          "entra": "izq"
+        },
+        {
+          "tipo": "humano",
+          "quien": "hermano",
+          "pos": [
+            -560,
+            0
+          ],
+          "camina": 1.6,
+          "mov": [
+            {
+              "at": 2.2,
+              "pos": [
+                -370,
+                0
+              ],
+              "dur": 0.9,
+              "ease": "power1.out"
+            }
+          ]
+        }
+      ],
+      "vo": "Mimos de mamá. Mimos de papá. Y mi hermano me trajo el almohadón a la cama."
+    },
+    {
+      "id": "04",
+      "kind": "escena",
+      "min": 3.4,
+      "cartel": {
+        "texto": "CURADA AL 100 %",
+        "chico": true,
+        "at": 0.3
+      },
+      "kia": {
+        "pose": {
+          "base": "SENTADA",
+          "vd": 1
+        },
+        "x": 0,
+        "sc": 0.95,
+        "moves": [
+          {
+            "set": {
+              "eo": 0.4,
+              "lx": -1,
+              "ly": 0.2,
+              "ht": -8,
+              "mo": 0.12
+            },
+            "at": 1.1,
+            "dur": 0.3
+          }
+        ]
+      },
+      "efectos": [
+        {
+          "tipo": "notas",
+          "cue": "contarles"
+        }
+      ],
+      "vo": "Ya estaba curada, pero… ¿para qué contarles?"
+    },
+    {
+      "id": "05",
+      "kind": "escena",
+      "min": 4.8,
+      "cartel": {
+        "texto": "¿QUÉ PATA ERA?",
+        "chico": true,
+        "cue": "alguna"
+      },
+      "kia": {
+        "pose": {
+          "base": "RENGA_A",
+          "vd": 1
+        },
+        "x": -300,
+        "sc": 0.8,
+        "moves": [
+          {
+            "loop": [
+              {
+                "base": "RENGA_B",
+                "vd": 1
+              },
+              {
+                "base": "RENGA_A",
+                "vd": 1
+              }
+            ],
+            "step": 0.32,
+            "at": 0,
+            "until": 1.9
+          },
+          {
+            "loop": [
+              {
+                "base": "CAMINA_B",
+                "l3": -70,
+                "vd": 1
+              },
+              {
+                "base": "CAMINA_A",
+                "l3": -70,
+                "vd": 1
+              }
+            ],
+            "step": 0.32,
+            "at": 1.9,
+            "until": 2.9
+          },
+          {
+            "loop": [
+              {
+                "base": "RENGA_B",
+                "vd": 1
+              },
+              {
+                "base": "RENGA_A",
+                "vd": 1
+              }
+            ],
+            "step": 0.32,
+            "at": 2.9,
+            "until": 3.8
+          },
+          {
+            "set": {
+              "x": 60
+            },
+            "at": 0,
+            "dur": 3.8,
+            "ease": "none"
+          },
+          {
+            "cut": "CONFUNDIDA",
+            "at": 3.9,
+            "set": {
+              "vd": 1
+            }
+          }
+        ]
+      },
+      "efectos": [
+        {
+          "tipo": "pregunta",
+          "cue": "alguna"
+        }
+      ],
+      "vo": "Seguí rengueando. Con la pata de atrás. No, con la de adelante. Bueno, con alguna."
+    },
+    {
+      "id": "06",
+      "kind": "escena",
+      "min": 3.4,
+      "cartel": {
+        "texto": "¡LA PELOTA!",
+        "chico": true,
+        "cue": "pelota"
+      },
+      "kia": {
+        "pose": {
+          "base": "SENTADA",
+          "vd": 1
+        },
+        "x": -150,
+        "sc": 0.9,
+        "moves": [
+          {
+            "set": {
+              "el": -14,
+              "er": -14,
+              "lx": 1,
+              "mo": 0.3,
+              "eo": 1
+            },
+            "at": 1.4,
+            "dur": 0.15
+          }
+        ]
+      },
+      "props": [
+        {
+          "tipo": "humano",
+          "quien": "papa",
+          "pos": [
+            190,
+            0
+          ],
+          "fx": -1
+        },
+        {
+          "tipo": "pelota",
+          "pos": [
+            80,
+            -45
+          ],
+          "size": 100,
+          "cue": "pelota",
+          "entra": "cae",
+          "loop": "rebota"
+        }
+      ],
+      "efectos": [
+        {
+          "tipo": "exclamacion",
+          "cue": "azul"
+        }
+      ],
+      "vo": "Hasta que papá agarró la pelota azul…"
+    },
+    {
+      "id": "07",
+      "kind": "escena",
+      "min": 4.4,
+      "cartel": {
+        "texto": "CON LAS CUATRO PATAS",
+        "chico": true,
+        "cue": "cuatro"
+      },
+      "kia": {
+        "pose": "CORRE_A",
+        "x": -330,
+        "sc": 0.8,
+        "moves": [
+          {
+            "loop": [
+              "CORRE_B",
+              "CORRE_A"
+            ],
+            "step": 0.15,
+            "at": 0,
+            "until": 2.2
+          },
+          {
+            "set": {
+              "x": -30
+            },
+            "at": 0,
+            "dur": 2.2,
+            "ease": "power1.out"
+          },
+          {
+            "cut": "CONFUNDIDA",
+            "at": 2.4
+          }
+        ]
+      },
+      "props": [
+        {
+          "tipo": "humano",
+          "quien": "papa",
+          "pos": [
+            250,
+            0
+          ],
+          "fx": -1
+        },
+        {
+          "tipo": "pelota",
+          "pos": [
+            140,
+            -45
+          ],
+          "size": 100,
+          "loop": "rebota"
+        }
+      ],
+      "efectos": [
+        {
+          "tipo": "velocidad",
+          "at": 0.15,
+          "out": 2.2
+        },
+        {
+          "tipo": "sudor",
+          "cue": "descubrieron"
+        }
+      ],
+      "globos": [
+        {
+          "texto": "¡AJÁ!",
+          "cue": "descubrieron",
+          "pos": [
+            -260,
+            -640
+          ],
+          "tam": 64,
+          "sacude": true
+        }
+      ],
+      "sfx": [
+        {
+          "id": "whoosh",
+          "at": 0.1
+        }
+      ],
+      "vo": "Y salí corriendo como una flecha. Con las cuatro patas. Me descubrieron."
+    },
+    {
+      "id": "08",
+      "kind": "cierre",
+      "vo": "Curada al cien por ciento. Los mimos, igual, los sigo aceptando. ¡Suscribite!"
+    }
+  ],
+  "miniatura": {
+    "escena": "02",
+    "cartel": {
+      "texto": "¿RENGA?",
+      "at": 0.1
+    },
+    "kia": {
+      "pose": {
+        "base": "RENGA_A",
+        "vd": 1,
+        "el": 40,
+        "ly": 0.5
+      },
+      "x": -60,
+      "sc": 1
+    },
+    "props": [
+      {
+        "tipo": "corazon",
+        "pos": [
+          170,
+          -520
+        ],
+        "size": 130
+      }
+    ],
+    "efectos": []
+  },
+  "youtube": {
+    "9x16": {
+      "titulo": "Me hice la renga para tener mimos 🐾 #Shorts",
+      "descripcion": "🐶 Descubrí algo increíble: si rengueás, te dan mimos.\n\nMe doblé un poquito la pata saltando al sillón y de repente todos me querían: mimos de mamá, mimos de papá y almohadón a la cama. Ya estaba curada… pero seguí rengueando. Hasta que apareció la pelota azul 😅\n\n🐾 Patas sanas: cuatro. Mimos acumulados: incontables.\n\n🩺 Esto es humor, no un consejo veterinario: ante cualquier duda con tu perro, consultá a tu veterinario.\n\n{{CIERRE}}\n\n#Kia #BulldogFrances #Frenchie #Shorts #Perros",
+      "tags": [
+        "kia",
+        "bulldog francés",
+        "french bulldog",
+        "frenchie",
+        "perro gracioso",
+        "perros graciosos",
+        "mascotas",
+        "perra que se cree humana",
+        "videos de perros",
+        "animación de perro",
+        "perro rengo",
+        "shorts de perros"
+      ]
+    }
+  }
+}

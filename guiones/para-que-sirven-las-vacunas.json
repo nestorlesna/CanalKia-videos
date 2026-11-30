@@ -1,0 +1,85 @@
+{
+  "slug": "para-que-sirven-las-vacunas",
+  "titulo": "Para qué sirven las vacunas (explicado por Kia)",
+  "tipo": "animado",
+  "formatos": ["9x16"],
+  "musica": "ukelele.wav",
+  "comida": false,
+  "revisado": false,
+  "notas": "HISTORIAS_KIA.md · B4 (DERIVADA). Explicación para chicos: la vacuna 'entrena' al cuerpo para reconocer a los bichitos invisibles; Kia queda con un escudo y los bichitos rebotan. Sin datos médicos específicos. Aviso 🩺.",
+  "frames": [
+    { "id": "01", "kind": "hook", "min": 4.2,
+      "titulo": { "texto": "VACUNAS", "bajada": "explicado por Kia", "linea": "Una experta en el tema" },
+      "kia": { "pose": "SENTADA", "entra": "salto",
+        "moves": [{ "to": "SALUDO", "at": 2.4, "dur": 0.3 }, { "seq": [["SALUDO_B", 0.28], ["SALUDO", 0.28]], "at": 2.7, "until": "end" }] },
+      "sfx": [{ "id": "boing", "at": 0.75 }],
+      "vo": "¿Sabés por qué todos los años me llevan a vacunar? Te lo explico yo, que soy experta." },
+
+    { "id": "02", "kind": "escena", "min": 4.0,
+      "cartel": { "texto": "BICHITOS INVISIBLES", "chico": true, "cue": "bichitos" },
+      "kia": { "pose": "SENTADA", "x": 0, "sc": 0.85,
+        "moves": [{ "to": "CONFUNDIDA", "at": 1.0, "dur": 0.3 }] },
+      "props": [{ "tipo": "bichito", "pos": [-230, -520], "size": 110, "at": 0.6, "entra": "fade", "loop": "flota" },
+                { "tipo": "bichito", "pos": [210, -470], "size": 100, "at": 1.0, "entra": "fade", "loop": "flota" },
+                { "tipo": "bichito", "pos": [-240, -200], "size": 90, "at": 1.4, "entra": "fade", "loop": "flota" },
+                { "tipo": "bichito", "pos": [230, -170], "size": 95, "at": 1.8, "entra": "fade", "loop": "flota" }],
+      "efectos": [{ "tipo": "pregunta", "cue": "están" }],
+      "vo": "Afuera hay bichitos invisibles que te pueden enfermar. No se ven, pero están." },
+
+    { "id": "03", "kind": "escena", "min": 3.6,
+      "cartel": { "texto": "LA VACUNA ENSEÑA", "chico": true, "at": 0.3 },
+      "kia": { "pose": "SENTADA", "x": 0, "sc": 0.85,
+        "moves": [{ "to": "CONTENTA", "at": 1.4, "dur": 0.3 }] },
+      "props": [{ "tipo": "aro", "pos": [0, -180], "size": 540, "cue": "enseña", "loop": "late" },
+                { "tipo": "bichito", "pos": [-250, -560], "size": 90, "loop": "flota" },
+                { "tipo": "bichito", "pos": [250, -520], "size": 90, "loop": "flota" }],
+      "efectos": [{ "tipo": "estrellas", "cue": "reconocerlos" }],
+      "vo": "La vacuna le enseña a mi cuerpo a reconocerlos antes de que lleguen." },
+
+    { "id": "04", "kind": "escena", "min": 4.0,
+      "cartel": { "texto": "¡BOING!", "chico": true, "cue": "rebotan" },
+      "kia": { "pose": "RUDA", "x": 0, "sc": 0.85 },
+      "props": [{ "tipo": "aro", "pos": [0, -180], "size": 540, "loop": "late" },
+                { "tipo": "bichito", "pos": [-270, -440], "size": 100, "mov": [{ "at": 1.6, "pos": [-170, -320], "dur": 0.35, "ease": "power2.in" }, { "at": 1.95, "pos": [-290, -580], "dur": 0.45, "ease": "power2.out", "rot": -60 }] },
+                { "tipo": "bichito", "pos": [270, -380], "size": 100, "mov": [{ "at": 2.4, "pos": [170, -280], "dur": 0.35, "ease": "power2.in" }, { "at": 2.75, "pos": [270, -560], "dur": 0.45, "ease": "power2.out", "rot": 60 }] }],
+      "sfx": [{ "id": "boing", "at": 1.95 }, { "id": "boing", "at": 2.75 }],
+      "vo": "Es como un entrenamiento: mi cuerpo practica, y después los bichitos rebotan." },
+
+    { "id": "05", "kind": "escena", "min": 4.0,
+      "cartel": { "texto": "1 VEZ POR AÑO", "chico": true, "at": 0.3 },
+      "kia": { "pose": "MIRA", "x": -160, "sc": 0.85 },
+      "props": [{ "tipo": "pantalla", "pos": [160, 0], "size": 300 },
+                { "tipo": "lapiz", "pos": [170, -400], "size": 160, "cue": "prueba", "rot": -20, "loop": "flota" }],
+      "efectos": [{ "tipo": "pregunta", "cue": "prueba" }],
+      "vo": "Por eso es una vez por año: para repasar. Como mi hermano antes de una prueba." },
+
+    { "id": "06", "kind": "escena", "min": 3.8,
+      "cartel": { "texto": "BUEN NEGOCIO", "chico": true, "cue": "negocio" },
+      "kia": { "pose": "RUDA", "x": 0, "sc": 0.85,
+        "moves": [{ "set": { "ch": 1.3, "sq": 1.08 }, "at": 1.8, "dur": 0.4 }] },
+      "props": [{ "tipo": "aro", "pos": [0, -180], "size": 540, "cue": "escudo", "loop": "late" },
+                { "tipo": "estrella", "pos": [-200, -560], "size": 60, "cue": "pinchacito", "out": 1.4 },
+                { "tipo": "check", "pos": [200, -560], "size": 110, "cue": "negocio" }],
+      "sfx": [{ "id": "pop", "at": 0.5 }],
+      "vo": "El pinchacito dura un segundo. El escudo dura todo el año. Buen negocio." },
+
+    { "id": "07", "kind": "cierre",
+      "vo": "Vacunas al día, y a dormir tranquila. ¡Suscribite!" }
+  ],
+
+  "miniatura": {
+    "escena": "04",
+    "cartel": { "texto": "ESCUDO", "at": 0.1 },
+    "kia": { "pose": "RUDA", "x": 0, "sc": 0.9, "set": { "ch": 1.3, "sq": 1.08 } },
+    "props": [{ "tipo": "aro", "pos": [0, -190], "size": 580 },
+              { "tipo": "bichito", "pos": [-240, -500], "size": 120, "rot": -30 }, { "tipo": "bichito", "pos": [240, -460], "size": 120, "rot": 30 }]
+  },
+
+  "youtube": {
+    "9x16": {
+      "titulo": "¿Para qué sirven las vacunas? Te lo explica una bulldog 🛡️🐶 #Shorts",
+      "descripcion": "🐶 ¿Sabés por qué todos los años me llevan a vacunar? Te lo explico yo, que soy experta.\n\nAfuera hay bichitos invisibles que te pueden enfermar. La vacuna le enseña a mi cuerpo a reconocerlos antes de que lleguen: es como un entrenamiento, y después los bichitos rebotan 🛡️ Por eso es una vez por año, para repasar.\n\n🐾 El pinchacito dura un segundo. El escudo, todo el año. Buen negocio.\n\n🩺 Este video es para entretener: el calendario de vacunas de tu perro te lo dice tu veterinario.\n\n{{CIERRE}}\n\n#Kia #BulldogFrances #Frenchie #Shorts #Perros",
+      "tags": ["kia", "bulldog francés", "french bulldog", "frenchie", "perro gracioso", "perros graciosos", "mascotas", "perra que se cree humana", "videos de perros", "animación de perro", "vacunas para perros", "videos para chicos"]
+    }
+  }
+}
